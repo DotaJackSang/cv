@@ -750,6 +750,9 @@
     #contests .news svg, .record svg { height: .84em; width: .84em; margin-left: .14em; vertical-align: -.02em; }
     .paper-records { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25em 1.25em; margin: -.32em 0 .85em; }
     .paper-records a { white-space: nowrap; }
+    /* Show just the doctoral work in the supplied ORCID screenshot. */
+    .proof-pane img[src$="/doctoral-orcid.png"] { aspect-ratio: 729 / 214; object-fit: cover; object-position: 50% 20.31%; max-height: none; }
+    .proof-pane:not(.magnified) img[src$="/doctoral-orcid.png"] { width: min(100%, 920px); }
     #contests .award-proof { white-space: nowrap; }
     .proof-modal:not([open]) { display: none; }
     html:has(.proof-modal[open]) { overflow: hidden; }
@@ -803,6 +806,7 @@
     #patents .pat-kind { color: var(--amber, #9d4a0a); font-weight: 600; white-space: nowrap; }
     #patents .pat-info { display: block; color: var(--soft); font-size: .96em; line-height: 1.65; }
     #patents .pat-common { margin: .4em 0 0; color: var(--soft); line-height: 1.65; }
+    #patents li .pat-common { display: block; padding-left: 0; }
     #patents .pat-field { font-size: .96em; }
     #patents .pat-field, #patents .credit { white-space: nowrap; }
     #patents .pat-subject { text-wrap: pretty; }
@@ -815,9 +819,9 @@
       #patents .pat-by { text-wrap: pretty; }
     }
     @media screen and (max-width: 545px) {
-      #patents .pat-data { display: inline-block; }
-      #patents .stage:first-child .pat-data { display: block; }
-      #patents .stage:first-child .pat-comma { display: none; }
+      #patents .pat-data { display: block; }
+      #patents .credit { display: inline-block; }
+      #patents .pat-comma { display: none; }
     }
     @media print {
       #patents { break-inside: auto; }
@@ -1131,11 +1135,13 @@
             <ol class="entries">
               <li id="inventions">
                 <span class="pat-by">苏宇锋、<b>邵航</b>、郭丹、李霞、田海港、王永坤、张龙、张家祥<span class="pat-stop">．</span></span><span class="pat-subject"><a class="proof" href="evidence/patent-cn115263663b.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="授权专利 · 一种气流能量收集器" title="查看一种气流能量收集器的授权记录" aria-label="一种气流能量收集器，查看授权专利记录">一种气流能量收集器</a><span class="pat-kind">（发明专利）</span></span>
-                <span class="pat-info"><span class="pat-data">2022 年公开</span><span class="pat-comma">，</span><span class="pat-data"><time datetime="2024-08-20">2024 年 8 月 20 日</time>授权公告</span><span class="pat-comma">，</span><span class="pat-data"><a class="pat" href="https://patents.google.com/patent/CN115263663B/zh" target="_blank" rel="noopener noreferrer">CN115263663B</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-info"><span class="pat-data">申请号：CN202210855226.4</span><span class="pat-comma">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN115263663B/zh" target="_blank" rel="noopener noreferrer">CN115263663B</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-common"><span class="pat-field">专利权人：郑州大学</span><span class="pat-break"> · </span><span class="pat-field">授权公告日：<time datetime="2024-08-20">2024 年 8 月 20 日</time></span></span>
               </li>
               <li id="utility">
                 <span class="pat-by"><b>邵航</b>、苏宇锋<span class="pat-stop">．</span></span><span class="pat-subject"><a class="proof" href="evidence/patent-cn214740517u.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="专利检索记录 · 一种家用门把手" title="查看专利检索记录 · 一种家用门把手" aria-label="一种家用门把手，查看专利检索记录 · 一种家用门把手">一种家用门把手</a><span class="pat-kind">（实用新型专利）</span></span>
-                <span class="pat-info"><span class="pat-data">2021 年</span><span class="pat-comma">，</span><span class="pat-data"><a class="pat" href="https://patents.google.com/patent/CN214740517U/zh" target="_blank" rel="noopener noreferrer">CN214740517U</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-info"><span class="pat-data">申请号：CN202120031051.6</span><span class="pat-comma">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN214740517U/zh" target="_blank" rel="noopener noreferrer">CN214740517U</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-common"><span class="pat-field">专利权人：郑州大学</span><span class="pat-break"> · </span><span class="pat-field">授权公告日：<time datetime="2021-11-16">2021 年 11 月 16 日</time></span></span>
               </li>
             </ol>
           </div>
@@ -1145,12 +1151,14 @@
           <div class="pat-list">
             <ol class="entries">
               <li>
-                <span class="pat-by">付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树<span class="pat-stop">．</span></span><span class="pat-subject">一种梳齿型双层停车库<span class="pat-kind">（发明专利）</span></span>
-                <span class="pat-info"><span class="pat-data">2019 年</span><span class="pat-comma">，</span><span class="pat-data"><a class="pat" href="https://patents.google.com/patent/CN109797997A/zh" target="_blank" rel="noopener noreferrer">CN109797997A</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-by">付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树<span class="pat-stop">．</span></span><span class="pat-subject"><a href="https://patentimages.storage.googleapis.com/88/02/b4/44cd9783a27b63/CN109797997A.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看申请公布原文（PDF）">一种梳齿型双层停车库</a><span class="pat-kind">（发明专利）</span></span>
+                <span class="pat-info"><span class="pat-data">申请号：CN201910096163.7</span><span class="pat-comma">，</span><span class="pat-data">申请公布号：<a class="pat" href="https://patents.google.com/patent/CN109797997A/zh" target="_blank" rel="noopener noreferrer">CN109797997A</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-common"><span class="pat-field">申请人：中原工学院</span><span class="pat-break"> · </span><span class="pat-field">申请公布日：<time datetime="2019-05-24">2019 年 5 月 24 日</time></span></span>
               </li>
               <li>
-                <span class="pat-by">付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树<span class="pat-stop">．</span></span><span class="pat-subject">一种老旧小区双层停车库<span class="pat-kind">（实用新型专利）</span></span>
-                <span class="pat-info"><span class="pat-data">2019 年</span><span class="pat-comma">，</span><span class="pat-data"><a class="pat" href="https://patents.google.com/patent/CN209670424U/zh" target="_blank" rel="noopener noreferrer">CN209670424U</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-by">付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树<span class="pat-stop">．</span></span><span class="pat-subject"><a href="https://patentimages.storage.googleapis.com/02/29/9a/4c033f347f0878/CN209670424U.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看授权公告原文（PDF）">一种老旧小区双层停车库</a><span class="pat-kind">（实用新型专利）</span></span>
+                <span class="pat-info"><span class="pat-data">申请号：CN201920170780.2</span><span class="pat-comma">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN209670424U/zh" target="_blank" rel="noopener noreferrer">CN209670424U</a></span><span class="credit">（学生第一作者）</span>。</span>
+                <span class="pat-common"><span class="pat-field">专利权人：中原工学院</span><span class="pat-break"> · </span><span class="pat-field">授权公告日：<time datetime="2019-11-22">2019 年 11 月 22 日</time></span></span>
               </li>
             </ol>
           </div>
@@ -1209,6 +1217,7 @@
     <!-- 博士部分保持学位论文的篇章顺序，状态独立于期刊分区。 -->
     <section id="doctoral" class="collection">
       <h3>博士阶段 <span>6 篇研究稿件的第一作者均为邵航。</span></h3>
+      <p class="paper-records"><a class="proof" href="evidence/doctoral-orcid.png" target="_blank" rel="noopener noreferrer" data-group="博士论文收录记录" data-caption="博士阶段 · 第一作者论文的 ORCID 收录记录" title="查看博士阶段 · 第一作者论文的 ORCID 收录记录" aria-label="第一作者论文收录记录，查看博士阶段 · 第一作者论文的 ORCID 收录记录">第一作者论文收录记录</a><a class="record" href="https://orcid.org/0000-0002-8888-0537" target="_blank" rel="noopener noreferrer" aria-label="查看邵航的 ORCID 公开学术档案">ORCID 主页<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></p>
       <ol class="entries bibliography">
         <li id="doc-1">
           <div class="paper-title"><span class="state">拟投稿</span><span lang="en">Accelerometer layout and resonance shifts in roving modal tests of a cantilevered thin plate</span></div>
@@ -1248,32 +1257,32 @@
       <p class="paper-records"><a class="proof" href="evidence/papers-orcid.png" target="_blank" rel="noopener noreferrer" data-group="论文收录记录" data-caption="硕士阶段 · 三篇第一作者论文的 ORCID 收录记录" title="查看硕士阶段 · 三篇第一作者论文的 ORCID 收录记录" aria-label="第一作者论文收录记录，查看硕士阶段 · 三篇第一作者论文的 ORCID 收录记录">第一作者论文收录记录</a><a class="record" href="https://orcid.org/0000-0002-8888-0537" target="_blank" rel="noopener noreferrer" aria-label="查看邵航的 ORCID 公开学术档案">ORCID 主页<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></p>
       <ol class="entries bibliography">
         <li id="msc-1">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.1109/JSEN.2023.3275974" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1109/JSEN.2023.3275974">Airflow Energy Harvester Based on Diamagnetic Levitation Structure With Double Stabilizing Magnets</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.1109/JSEN.2023.3275974" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1109/JSEN.2023.3275974">Airflow Energy Harvester Based on Diamagnetic Levitation Structure With Double Stabilizing Magnets</a></span></div>
           <p class="authors" lang="en"><span class="me"><b>Hang Shao</b> <span class="role" title="第一作者">(First Author)</span></span>, Feng Bian, Long Zhang, Jiaxiang Zhang, Kean C. Aw, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：4.5">IEEE Sensors Journal (IEEE Sens. J.)</cite><span class="issue-sep"> · </span><span class="issue-info">2023, 23(13): 13942–13956</span> <span class="rank prominent">(Q1, Top, IF: 4.5)</span></p>
         </li>
         <li id="msc-2">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.1109/JSEN.2023.3265961" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1109/JSEN.2023.3265961">Comparative Analysis and Experiment Verification of Diamagnetically Stable Levitation Structure</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.1109/JSEN.2023.3265961" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1109/JSEN.2023.3265961">Comparative Analysis and Experiment Verification of Diamagnetically Stable Levitation Structure</a></span></div>
           <p class="authors" lang="en"><span class="me"><b>Hang Shao</b> <span class="role" title="第一作者">(First Author)</span></span>, Xia Li, Shuhan Cheng, Kean C. Aw, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：4.5">IEEE Sensors Journal (IEEE Sens. J.)</cite><span class="issue-sep"> · </span><span class="issue-info">2023, 23(11): 11469–11481</span> <span class="rank prominent">(Q1, Top, IF: 4.5)</span></p>
         </li>
         <li id="msc-3">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.3233/jae-220052" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.3233/jae-220052">Optimal analysis on coil and rotor in a diamagnetically airflow energy harvester</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.3233/jae-220052" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.3233/jae-220052">Optimal analysis on coil and rotor in a diamagnetically airflow energy harvester</a></span></div>
           <p class="authors" lang="en"><span class="me"><b>Hang Shao</b> <span class="role" title="第一作者">(First Author)</span></span>, Xia Li, Tianhang Wang, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：0.7">International Journal of Applied Electromagnetics and Mechanics (IJAEM)</cite><span class="issue-sep"> · </span><span class="issue-info">2023, 71(2): 169–181</span> <span class="rank">(Q4, 非 Top, IF: 0.7)</span></p>
         </li>
         <li id="msc-4">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.3390/mi14071374" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.3390/mi14071374">Improvement of the Airflow Energy Harvester Based on the New Diamagnetic Levitation Structure</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.3390/mi14071374" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.3390/mi14071374">Improvement of the Airflow Energy Harvester Based on the New Diamagnetic Levitation Structure</a></span></div>
           <p class="authors" lang="en">Long Zhang, <span class="me"><b>Hang Shao</b> <span class="role" title="共同作者，非第一作者">(Other Author)</span></span>, Jiaxiang Zhang, Deping Liu, Kean C. Aw, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：3.5">Micromachines</cite><span class="issue-sep"> · </span><span class="issue-info">2023, 14(7): 1374</span> <span class="rank">(Q2, 非 Top, IF: 3.5)</span></p>
         </li>
         <li id="msc-5">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.1007/s00339-023-07264-y" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1007/s00339-023-07264-y">Frequency tunable electromagnetic vibration energy harvester based on diamagnetic levitation</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.1007/s00339-023-07264-y" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1007/s00339-023-07264-y">Frequency tunable electromagnetic vibration energy harvester based on diamagnetic levitation</a></span></div>
           <p class="authors" lang="en">Jiaxiang Zhang, <span class="me"><b>Hang Shao</b> <span class="role" title="共同作者，非第一作者">(Other Author)</span></span>, Long Zhang, Deping Liu, Kean C. Aw, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：3.0">Applied Physics A (Appl. Phys. A)</cite><span class="issue-sep"> · </span><span class="issue-info">2024, 130(2): 92</span> <span class="rank">(Q2, 非 Top, IF: 3.0)</span></p>
         </li>
         <li id="msc-6">
-          <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.1177/13835416251345623" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1177/13835416251345623">Geometric decision of the floating magnet and the coil for airflow energy harvester based on push-pull diamagnetic levitation structure</a></span></div>
+          <div class="paper-title"><span class="state accepted">已录用</span><span lang="en"><a class="paper-link" href="https://doi.org/10.1177/13835416251345623" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1177/13835416251345623">Geometric decision of the floating magnet and the coil for airflow energy harvester based on push-pull diamagnetic levitation structure</a></span></div>
           <p class="authors" lang="en">Bingbing Wang, Xia Li, Long Zhang, <span class="me"><b>Hang Shao</b> <span class="role" title="共同作者，非第一作者">(Other Author)</span></span>, Kean C Aw, Yufeng Su</p>
           <p class="venue"><cite lang="en" title="2025 年期刊影响因子 (IF)：0.7">International Journal of Applied Electromagnetics and Mechanics (IJAEM)</cite><span class="issue-sep"> · </span><span class="issue-info">2025, 79(2): 129–139</span> <span class="rank">(Q4, 非 Top, IF: 0.7)</span></p>
         </li>
