@@ -435,6 +435,13 @@
       #contests .stage:first-child h3 { color: var(--amber); }
       #contests .stage:last-child h3, #certificates .stage h3 { color: var(--red); }
     }
+    /* 桌面侧栏标题按字宽收拢，渐变线随标题等宽；保留手机横、竖屏原样。 */
+    @media screen and (min-width: 961px),
+           screen and (min-width: 761px) and (min-height: 541px),
+           screen and (min-width: 761px) and (pointer: fine) {
+      .row:not(#focus) > h2 { width: fit-content; }
+      .row:not(#focus) > h2::after { width: 100%; }
+    }
     @media screen and (min-width: 761px) {
       .overview { grid-template-areas: "photo info info" "contact contact contact" "study study focus" "family family focus"; }
       .education { margin: 2em 0 0; padding-bottom: 1.36em; }
