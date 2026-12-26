@@ -192,7 +192,7 @@
         border-right: 1px solid var(--rule); }
       .family { grid-area: family; display: block; align-self: start; border: 0; margin: 2.2em 0 0; padding: 0 0 0 2.3em; }
       #focus { grid-area: focus; align-self: start; padding: 0 0 0 2.3em; margin: 1.2em 0 2em; display: block; border: 0; }
-      .study-title, .family h2, .row h2, .gallery h2, .collection h3 {
+      .study-title, .family h2, .row h2, .gallery h2, .paper-heading h2, .collection h3 {
         color: var(--pine); letter-spacing: .046em; margin: 0; padding: 0; border: 0;
         font: bold 1.42em/1.35 var(--display);
       }
@@ -246,10 +246,10 @@
       .objects { margin: 1.6em 0 .45em; }
       .gallery h2 small, .collection h3 span { font: 400 .69em/1.5 var(--ui); color: var(--quiet); letter-spacing: 0; margin-left: 0; }
       figcaption { color: var(--pine); margin-top: .85em; font-size: 1.06em; font-weight: 600; }
-      .gallery { border: none; }
-      .research { margin-top: 1em; }
-      .paper-heading { border-top: 4px solid #ca7228; border-image: var(--ribbon) 1; padding-top: 1.3em; margin-bottom: 1em; }
-      .paper-heading h2 { font: bold 1.83em/1.4 var(--display); letter-spacing: .035em; color: var(--pine); }
+      .research { margin-top: 0; padding-top: 1.58em; }
+      .paper-heading { border: none; padding: 0; margin-bottom: 1.5em; }
+      /* 通栏渐变仅作全篇收尾，放在说明和返回页首之后。 */
+      .notes::after { content: ""; display: block; height: 4px; margin-top: 1.35em; background: var(--ribbon); }
       .paper-heading p { display: block; font: 1.05em var(--display); color: var(--quiet); }
       .paper-heading p span { font: 400 1.16em var(--latin); color: var(--red); margin-left: .25em; }
       .collection { margin-top: 2em; }
@@ -350,8 +350,10 @@
       figure img { height: auto; width: auto; margin-inline: auto; }
       figcaption { margin-top: .46em; }
       .gallery h2 small { white-space: nowrap; }
-      .paper-heading { margin-bottom: .58em; padding-top: .84em; }
-      .paper-heading h2 { font-size: 1.54em; }
+      .research { padding-top: 1.22em; }
+      .paper-heading { margin-bottom: .71em; }
+      .paper-heading h2 { display: flex; align-items: center; }
+      .paper-heading h2::after { content: ""; width: 1.8em; height: 2px; margin-left: .64em; background: var(--ribbon); }
       .paper-heading p { display: none; }
       .collection h3 { display: block; }
       .collection h3 span { display: block; margin-top: .28em; font-size: .76em; }
@@ -426,21 +428,26 @@
     /* 屏幕阅读层级。正文、姓名和各层标题独立设置，窄屏不整体缩放。 */
     @media screen {
       h1 { font-size: clamp(2.25rem, 4.2vw, 3rem); }
-      .study-title, .family h2, .row h2, .gallery h2 { font-size: 1.5rem; }
+      .study-title, .family h2, .row h2, .gallery h2, .paper-heading h2 { font-size: 1.5rem; }
       .collection h3 { font-size: 1.375rem; }
-      .paper-heading h2 { font-size: 1.875rem; }
       .notes, .period { font-size: 1rem; }
       #focus p { text-wrap: pretty; }
       #focus p + p { margin-top: .88em; }
       #contests .stage:first-child h3 { color: var(--amber); }
       #contests .stage:last-child h3, #certificates .stage h3 { color: var(--red); }
     }
-    /* 桌面侧栏标题按字宽收拢，渐变线随标题等宽；保留手机横、竖屏原样。 */
+    /* 桌面各栏目下划线只与标题文字等宽，不包含旁边的作品说明或姓名。 */
     @media screen and (min-width: 961px),
            screen and (min-width: 761px) and (min-height: 541px),
            screen and (min-width: 761px) and (pointer: fine) {
-      .row:not(#focus) > h2 { width: fit-content; }
+      .row:not(#focus) > h2, .gallery h2 > span, .paper-heading h2 { width: fit-content; }
       .row:not(#focus) > h2::after { width: 100%; }
+      .gallery h2 > span, .paper-heading h2 { position: relative; }
+      .gallery h2 > span::after, .paper-heading h2::after {
+        content: ""; position: absolute; inset: calc(100% + .42em) 0 auto;
+        height: 3px; background: var(--ribbon);
+      }
+      #review { margin-top: 1.58em; padding: 1.58em 0; border-block: 1px solid var(--faint); background: none; }
     }
     @media screen and (min-width: 761px) {
       .overview { grid-template-areas: "photo info info" "contact contact contact" "study study focus" "family family focus"; }
@@ -460,15 +467,14 @@
       .authors { font-size: 1.125rem; }
     }
     @media screen and (max-width: 980px) {
-      .study-title, .family h2, .row h2, .gallery h2, .collection h3 { font-size: 1.375rem; }
-      .paper-heading h2 { font-size: 1.625rem; }
+      .study-title, .family h2, .row h2, .gallery h2, .paper-heading h2, .collection h3 { font-size: 1.375rem; }
     }
     @media screen and (max-width: 760px) {
       h1 { font-size: 2.25rem; }
       .school h3 { font-size: 1.125rem; }
       .paper-title, .bibliography .paper-title { font-size: 1.1875rem; }
       .period { font-size: .96rem; }
-      .family h2, .study-title, #focus h2, .row h2, .gallery h2 { font-size: 1.3125rem; }
+      .family h2, .study-title, #focus h2, .row h2, .gallery h2, .paper-heading h2 { font-size: 1.3125rem; }
     }
     @media screen and (max-width: 374px) {
       h1 { font-size: 2rem; }
@@ -534,7 +540,6 @@
       .mobile-index a:active { background: var(--faint); color: var(--ink); }
       .mobile-index svg { display: block; }
       .jump { display: none; }
-      #research-title .review-suffix { display: none; }
       .contacts a { min-height: 33px; display: flex; align-items: center; }
       #focus p { text-wrap: pretty; }
       .bibliography li { display: flex; flex-direction: column; }
@@ -1253,7 +1258,7 @@
   </article>
   <article class="research" id="papers" aria-labelledby="research-title">
     <header class="paper-heading">
-      <h2 id="research-title">学术论文<span class="review-suffix">与审稿</span></h2>
+      <h2 id="research-title">学术论文</h2>
       <p>邵航 <span lang="en">Hang Shao</span></p>
     </header>
     <!-- 博士部分保持学位论文的篇章顺序，状态独立于期刊分区。 -->
@@ -1334,20 +1339,20 @@
       <h3>中文期刊 <span>硕士阶段</span></h3>
       <p class="cn-paper"><span class="me"><b>邵航</b> <span lang="en" class="role" title="第一作者">(First Author)</span></span>、蔡文迪、王天航、苏宇锋．<a class="paper-link" href="https://bdtq.cbpt.cnki.net/portal/journal/portal/client/paper/92af0f8f4d51db23a09f686be7e4f5fb" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.13250/j.cnki.wndz.2022.12.010">抗磁悬浮气流能量收集器的结构优化</a>．<cite>微纳电子技术</cite>，<span class="citation-data">2022，59(12)：1314–1319、1329。</span></p>
     </section>
-    <section class="row" id="review">
-      <h2><span>期刊</span><span>审稿</span></h2>
-      <div>
-        <p><cite lang="en">Energy Conversion and Management</cite> (ECM) <span class="rank prominent">(Q1, Top, IF: 11.8)</span> · 2023 年 4 月 30 日首次受邀</p>
-        <p>共完成 <span class="accent">4 次同行评审</span>，其中 2023 年 3 次，2025 年 1 次。首次受邀时，该刊为中科院一区，影响因子为 11.533。</p>
-      </div>
-    </section>
-    <footer class="notes">
-      <p>Q1 至 Q4 取《期刊引证报告》(JCR) 的最佳学科分区。影响因子 (IF) 采用<a href="https://ir.clarivate.com/news-events/press-releases/news-details/2026/Clarivate-Releases-Journal-Citation-Reports-2026/default.aspx" target="_blank" rel="noopener noreferrer">2026 年发布的 2025 年度数据</a>。</p>
-      <p>Top 以录用时的中科院期刊分区为准，两篇 <span lang="en">IEEE Sensors Journal</span> 论文采用<a href="https://www.fabiao.com/sci/1530437x.html" target="_blank" rel="noopener noreferrer">2022 年 12 月版</a>。</p>
-      <p>博士阶段的 Top 按 2026 年<a href="https://lib.ecut.edu.cn/1b/b8/c2242a138168/page.psp" target="_blank" rel="noopener noreferrer">新锐期刊分区表</a>标注。未录用稿件的目标期刊指标仅供参考。</p>
-      <a class="back" href="#top">返回页首 ↑</a>
-    </footer>
   </article>
+  <section class="row" id="review" aria-labelledby="review-title">
+    <h2 id="review-title"><span>期刊</span><span>审稿</span></h2>
+    <div>
+      <p><cite lang="en">Energy Conversion and Management</cite> (ECM) <span class="rank prominent">(Q1, Top, IF: 11.8)</span> · 2023 年 4 月 30 日首次受邀</p>
+      <p>共完成 <span class="accent">4 次同行评审</span>，其中 2023 年 3 次，2025 年 1 次。首次受邀时，该刊为中科院一区，影响因子为 11.533。</p>
+    </div>
+  </section>
+  <footer class="notes">
+    <p>Q1 至 Q4 取《期刊引证报告》(JCR) 的最佳学科分区。影响因子 (IF) 采用<a href="https://ir.clarivate.com/news-events/press-releases/news-details/2026/Clarivate-Releases-Journal-Citation-Reports-2026/default.aspx" target="_blank" rel="noopener noreferrer">2026 年发布的 2025 年度数据</a>。</p>
+    <p>Top 以录用时的中科院期刊分区为准，两篇 <span lang="en">IEEE Sensors Journal</span> 论文采用<a href="https://www.fabiao.com/sci/1530437x.html" target="_blank" rel="noopener noreferrer">2022 年 12 月版</a>。</p>
+    <p>博士阶段的 Top 按 2026 年<a href="https://lib.ecut.edu.cn/1b/b8/c2242a138168/page.psp" target="_blank" rel="noopener noreferrer">新锐期刊分区表</a>标注。未录用稿件的目标期刊指标仅供参考。</p>
+    <a class="back" href="#top">返回页首 ↑</a>
+  </footer>
 </main>
 <nav class="mobile-index" aria-label="手机快捷目录">
   <a href="#top"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.4" r="4.1"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>简介</a>
