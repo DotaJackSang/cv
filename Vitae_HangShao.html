@@ -261,7 +261,13 @@
       .bibliography li + li::before { top: 1.12em; }
       .bibliography li::before { color: var(--amber); line-height: 1.68; }
       .paper-title { font: 600 1.075em/1.4 var(--latin); }
-      .paper-link { text-decoration-color: #98b3d2; text-underline-offset: .16em; }
+      .paper-link {
+        text-decoration-color: #98b3d2;
+        text-decoration-thickness: 1px;
+        text-underline-offset: .29em;
+        -webkit-text-decoration-skip: none;
+        text-decoration-skip-ink: none;
+      }
       .authors { line-height: 1.44; color: var(--soft); margin: .19em 0 .1em; }
       .venue { color: var(--pine); }
       .venue cite { font-weight: 400; }
