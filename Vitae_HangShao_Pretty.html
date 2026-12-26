@@ -934,6 +934,14 @@
       #contests .film-link, .movie-duration, .movie-link::after { display: none; }
       .movie-link { text-decoration: none; }
     }
+    /* 证书名逐行连续下划，留出英文括号的下伸空间。 */
+    @media screen {
+      #certificates .study-file {
+        text-underline-offset: .27em;
+        -webkit-text-decoration-skip: none;
+        text-decoration-skip-ink: none;
+      }
+    }
     #certificates .accent, #certificates .exam-topic { white-space: nowrap; }
     @media screen and (max-width: 545px) {
       #certificates .exam-name { display: block; }
