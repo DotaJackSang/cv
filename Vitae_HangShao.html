@@ -120,12 +120,13 @@
     .bibliography li + li { margin-top: .82em; }
     .paper-title { font-weight: 600; line-height: 1.31; }
     .state { display: inline-block; margin-right: .62em; color: #574d40; font: 600 .96em/1.3 var(--text); }
-    .accepted, .rank.prominent { color: var(--red); }
+    .accepted { color: var(--red); }
     .authors { font-size: .94em; color: var(--soft); margin-block: .05em; }
     .venue { font-size: .97em; }
     .me, .role, .citation-data { white-space: nowrap; }
     .role { font-size: .94em; color: var(--red); }
-    .rank { color: var(--pine); font-weight: 600; font-size: .98em; }
+    .rank { color: var(--amber); font-weight: 600; font-size: .98em; }
+    .rank a { color: inherit; }
     [lang="en"] cite, cite[lang="en"] { font-style: italic; }
     .cn-paper cite { font-style: normal; }
     #review { margin-top: 1.2em; padding-top: .7em; border-top: 1px solid var(--rule); }
@@ -258,7 +259,6 @@
       .state { color: var(--amber); font: 600 .82em/1.62 var(--text); }
       .state.accepted { color: var(--red); }
       .rank { display: inline-block; margin-left: .15em; font: bold .96em/1.45 var(--latin); }
-      .rank:not(.prominent) { color: #50645d; }
       .role { font-weight: 400; }
       #review { margin-top: 1.8em; padding: 1.16em 1.28em; border: none; background: #f9f3e5; }
       #review cite { font-size: 1.12em; }
