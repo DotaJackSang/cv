@@ -582,8 +582,10 @@
     #focus #projects .stage, #focus #projects .stage > h4 { display: block; }
     #focus #projects { display: block; margin: 0; padding: 0; border: 0; }
     /* 在窄屏上分列中英文术语；宽屏与打印保留原有行内注释。 */
+    .focus-subject .mobile-term { display: none; }
     @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-width: 960px) and (max-height: 540px) {
       #focus .inline-mark, #projects .inline-mark, #projects .grant br { display: none; }
+      .focus-subject .mobile-term { display: inline; }
       #focus p, #projects .stage { text-align: left; text-wrap: wrap; }
       #focus .focus-level, #projects .stage h3 {
         display: block; margin: 0 0 .35em; color: var(--amber, var(--soft));
@@ -1082,7 +1084,7 @@
             <section class="stage">
               <h3>博士阶段</h3>
               <h4>研究方向</h4>
-              <p class="research-topic"><strong class="focus-level">博士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点为</span><span class="term-name">薄壁动力学机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">，以及针对其机理设计</span><span class="term-name">薄壁动力学工装</span><span class="inline-mark">（</span><span class="term-en" lang="en">Design of Thin-Walled Dynamics Tooling</span><span class="inline-mark">）。</span></span><span class="focus-description"><span class="sentence">许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。</span><span class="sentence">研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</span></span></p>
+              <p class="research-topic"><strong class="focus-level">博士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点为</span><span class="term-name">薄壁动力学<span class="inline-mark">机理</span></span><span class="inline-mark">（</span><span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">，以及针对其机理设计</span><span class="term-name">薄壁动力学工装<span class="mobile-term">设计</span></span><span class="inline-mark">（</span><span class="term-en" lang="en">Design of Thin-Walled Dynamics Tooling</span><span class="inline-mark">）。</span></span><span class="focus-description"><span class="sentence">许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。</span><span class="sentence">研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</span></span></p>
               <h4>科研课题</h4>
               <ul>
                 <li class="grant"><span class="grant-info"><span class="term-name">国家高质量专项</span><span class="inline-mark">（</span><span class="term-en" lang="en">National High-Quality Special Project</span><span class="inline-mark">）</span></span> <span class="project-id"><span class="inline-mark">· </span><span class="grant-code">KZ31135101、KH54957801</span></span></li>
@@ -1093,7 +1095,7 @@
             <section class="stage">
               <h3>硕士阶段</h3>
               <h4>研究方向</h4>
-              <p class="research-topic"><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester</span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
+              <p class="research-topic"><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮<span class="inline-mark">机理</span></span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester<span class="mobile-term"> Based on Diamagnetic Levitation Structure</span></span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
               <h4>科研课题</h4>
               <div class="grant-overview">
                 <p class="grant grant-master"><span class="term-name">国家自然科学基金委员会 (NSFC)<span class="partner"> 与河南省联合基金项目</span></span><span class="project-id"><span class="inline-mark">（</span><span class="grant-code">U1904169</span><span class="inline-mark">）</span></span><br><span class="grant-description">“采用抗磁悬浮转子的气流能量采集器机理与能源器件研究”</span></p>
@@ -1357,6 +1359,8 @@
       document.querySelectorAll('#focus p, #projects .grant, #projects .terms, .bibliography .venue').forEach(function (block) {
         const rows = Array.from(block.childNodes);
         const prose = block.cloneNode(true);
+        // 在展平行内标记之前去掉手机专用文字，避免桌面版和打印版重复用词。
+        prose.querySelectorAll('.mobile-term').forEach(function (word) { word.remove(); });
         const layoutMarkers = block.closest('#focus, #projects')
           ? 'span:not([lang]):not(.project-id):not(.terms .term-name)'
           : '.issue-sep, .issue-info';
