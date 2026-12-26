@@ -625,7 +625,10 @@
       }
       #projects .grant-master .partner { display: block; }
       #projects .grant .term-name, #projects .grant-description { text-wrap: wrap; }
-      #projects .grant .term-en, #projects .keyword-pair .term-en {
+      #focus .harvester .term-en {
+        text-align: justify; text-align-last: left; line-break: strict; text-spacing-trim: trim-start;
+      }
+      #focus .harvester .term-en, #projects .grant .term-en, #projects .keyword-pair .term-en {
         text-wrap: wrap; text-justify: inter-word; hyphens: none;
       }
       #projects .stage:first-of-type .grant + li { margin-top: 1em; }
@@ -1133,7 +1136,7 @@
             <section class="stage">
               <h3>硕士阶段</h3>
               <h4>研究方向</h4>
-              <p class="research-topic"><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮<span class="inline-mark">机理</span></span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester<span class="mobile-term"> Based on Diamagnetic Levitation Structure</span></span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
+              <p class="research-topic"><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮<span class="inline-mark">机理</span></span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject harvester"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester<span class="mobile-term"> Based on Diamagnetic Levitation Structure</span></span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
               <h4>科研课题</h4>
               <div class="grant-overview">
                 <p class="grant grant-master"><span class="term-name">国家自然科学基金委员会 (NSFC)<span class="partner"> 与河南省联合基金项目</span></span><span class="project-id"><span class="inline-mark">（</span><span class="grant-code">U1904169</span><span class="inline-mark">）</span></span><br><span class="grant-description">“采用抗磁悬浮转子的气流能量采集器机理与能源器件研究”</span></p>
