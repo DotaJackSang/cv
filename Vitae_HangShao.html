@@ -71,7 +71,13 @@
     .period { color: var(--soft); font-size: .94em; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .major { grid-column: 1/-1; margin-top: .22em; color: var(--soft); font-size: .96em; }
     .point { color: var(--quiet); }
-    .expected { white-space: nowrap; }
+    .doctoral-major { container: doctoral-major / inline-size; }
+    .doctoral-major .field-name { white-space: nowrap; }
+    .expected { display: block; white-space: nowrap; }
+    @container doctoral-major (max-width: 19.5em) {
+      .doctoral-major .point { display: none; }
+      .doctoral-major .field-name { display: block; }
+    }
     .family {
       display: grid; grid-template-columns: max-content 1fr 1fr; align-items: baseline; gap: 2em;
       margin-top: .95em; padding: .65em 0 .68em; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
@@ -1029,7 +1035,7 @@
         <div class="school">
           <h3><a class="study-file" href="evidence/education-doctoral.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="学信网 · 博士学籍在线验证报告（PDF）" aria-label="北京航空航天大学，查看博士学籍在线验证报告（PDF，新窗口）">北京航空航天大学</a></h3><span class="degree accent">博士在读</span>
           <p class="period"><time datetime="2023-09">2023.09</time> 至今</p>
-          <p class="major">机械工程及自动化学院<span class="point"> · </span><span class="expected">预计 <time datetime="2027-07">2027 年 7 月</time>毕业</span></p>
+          <p class="major doctoral-major">机械工程及自动化学院<span class="point"> · </span><span class="field-name">机械制造及自动化</span><span class="expected">预计 <time datetime="2027-07">2027 年 7 月</time>毕业</span></p>
         </div>
         <div class="school">
           <h3><a class="study-file" href="evidence/education-master.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="学信网 · 硕士学籍在线验证报告（PDF）" aria-label="郑州大学，查看硕士学籍在线验证报告（PDF，新窗口）">郑州大学</a></h3><span class="degree">硕士</span>
