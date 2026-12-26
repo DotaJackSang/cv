@@ -856,7 +856,14 @@
       #contests .film-link, .movie-duration, .movie-link::after { display: none; }
       .movie-link { text-decoration: none; }
     }
-    #certificates .accent { white-space: nowrap; }
+    #certificates .accent, #certificates .exam-topic { white-space: nowrap; }
+    @media screen and (max-width: 545px) {
+      #certificates .exam-name { display: block; }
+    }
+    @media screen and (max-width: 370px) {
+      #certificates .exam-topic { white-space: normal; }
+      #certificates a[href$="cet-4.pdf"] .exam-topic { white-space: nowrap; }
+    }
     #certificates .awards li > span:last-child { text-wrap: pretty; }
     #meetings .entries { min-width: 0; }
     @media screen and (max-width: 620px) {
@@ -1049,9 +1056,9 @@
         <section class="stage">
           <h3>本科阶段</h3>
           <ul class="awards">
-            <li><span class="award-year" title="考试时间：2017 年 3 月">2016-2017学年</span><span><a class="study-file" href="evidence/ncre-level-2-c.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看二级合格证书（PDF）" aria-label="全国计算机等级考试二级（C 语言程序设计），查看二级合格证书（PDF，新窗口）">全国计算机等级考试二级（C 语言程序设计）</a>，<span class="accent">合格</span>。</span></li>
-            <li><span class="award-year" title="考试时间：2017 年 12 月">2017-2018学年</span><span><a class="study-file" href="evidence/cet-4.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看英语四级成绩报告单（PDF）" aria-label="全国大学英语四级考试 (CET-4)，查看英语四级成绩报告单（PDF，新窗口）">全国大学英语四级考试 (CET-4)</a>，<span class="accent">427 分</span>。</span></li>
-            <li><span class="award-year" title="考试时间：2018 年 3 月">2017-2018学年</span><span><a class="study-file" href="evidence/ncre-level-3-network.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看三级合格证书（PDF）" aria-label="全国计算机等级考试三级（网络技术），查看三级合格证书（PDF，新窗口）">全国计算机等级考试三级（网络技术）</a>，<span class="accent">合格</span>。</span></li>
+            <li><span class="award-year" title="考试时间：2017 年 3 月">2016-2017学年</span><span><a class="study-file" href="evidence/ncre-level-2-c.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看二级合格证书（PDF）" aria-label="全国计算机等级考试二级（C 语言程序设计），查看二级合格证书（PDF，新窗口）"><span class="exam-name">全国计算机等级考试二级</span><span class="exam-topic">（C 语言程序设计）</span></a>，<span class="accent">合格</span>。</span></li>
+            <li><span class="award-year" title="考试时间：2017 年 12 月">2017-2018学年</span><span><a class="study-file" href="evidence/cet-4.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看英语四级成绩报告单（PDF）" aria-label="全国大学英语四级考试 (CET-4)，查看英语四级成绩报告单（PDF，新窗口）"><span class="exam-name">全国大学英语四级考试</span> <span class="exam-topic">(CET-4)</span></a>，<span class="accent">427 分</span>。</span></li>
+            <li><span class="award-year" title="考试时间：2018 年 3 月">2017-2018学年</span><span><a class="study-file" href="evidence/ncre-level-3-network.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="查看三级合格证书（PDF）" aria-label="全国计算机等级考试三级（网络技术），查看三级合格证书（PDF，新窗口）"><span class="exam-name">全国计算机等级考试三级</span><span class="exam-topic">（网络技术）</span></a>，<span class="accent">合格</span>。</span></li>
           </ul>
         </section>
       </div>
