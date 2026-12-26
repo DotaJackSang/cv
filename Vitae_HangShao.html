@@ -784,7 +784,17 @@
     /* Show just the doctoral work in the supplied ORCID screenshot. */
     .proof-pane img[src$="/doctoral-orcid.png"] { aspect-ratio: 729 / 214; object-fit: cover; object-position: 50% 20.31%; max-height: none; }
     .proof-pane:not(.magnified) img[src$="/doctoral-orcid.png"] { width: min(100%, 920px); }
-    #contests .award-proof { white-space: nowrap; }
+    /* 竞赛续行与首行共用正文边界；编号在外侧，末行保留自然字距。 */
+    @media screen {
+      #contests .entries { min-width: 0; }
+      #contests .entries > li {
+        text-align: justify; text-align-last: left; text-justify: inter-character;
+        line-break: strict; word-break: normal; text-wrap: wrap;
+      }
+      #contests .entries > li::before { text-align: left; }
+      #contests .award-proof { white-space: normal; }
+    }
+    @media print { #contests .award-proof { white-space: nowrap; } }
     .proof-modal:not([open]) { display: none; }
     html:has(.proof-modal[open]) { overflow: hidden; }
     .proof-modal {
@@ -820,7 +830,7 @@
       .proof-bar, .proof-tools { padding: 4px 6px; gap: 4px; }
       .proof-bar h2 { padding-left: 6px; font-size: 1.05em; }
       .proof-modal :is(button,a) { padding: 0 5px; }
-      #contests .proof { display: inline-block; max-width: calc(100% - 1em); vertical-align: baseline; }
+      #contests .proof { display: inline; white-space: normal; }
       #contests .news { line-height: 1.85; }
     }
     @media screen and (max-height: 520px) {
