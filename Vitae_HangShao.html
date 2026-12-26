@@ -1036,8 +1036,8 @@
         <p class="patent-heading"><strong>博士阶段授权发明专利</strong><span class="pat-break"> · </span><span class="pat-field">专利权人：北京航空航天大学</span><span class="pat-break"> · </span><span class="pat-field">授权公告日：<time datetime="2025-09-16">2025 年 9 月 16 日</time></span></p>
         <p>发明人：耿遵敏、<span class="pat-name"><b>邵航</b><span class="credit">（学生第一作者）</span></span>、江鑫宇、邓梁缘、张祥也。</p>
         <ol class="entries granted">
-          <li><span class="pat-subject">板件装夹工装及装夹方法</span><span class="pat-break">．</span><span class="pat-data">申请号：CN202410998682.3</span><span class="pat-break">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN118809478B/zh" target="_blank" rel="noopener noreferrer">CN118809478B</a></span><span class="pat-break">。</span></li>
-          <li><span class="pat-subject">薄壁工件装夹工装</span><span class="pat-break">．</span><span class="pat-data">申请号：CN202411656119.4</span><span class="pat-break">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN119567131B/zh" target="_blank" rel="noopener noreferrer">CN119567131B</a></span><span class="pat-break">。</span></li>
+          <li><span class="pat-subject"><a class="proof" href="evidence/patent-cn118809478b.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="授权专利 · 板件装夹工装及装夹方法" title="查看板件装夹工装及装夹方法的授权记录" aria-label="板件装夹工装及装夹方法，查看授权专利记录">板件装夹工装及装夹方法</a></span><span class="pat-break">．</span><span class="pat-data">申请号：CN202410998682.3</span><span class="pat-break">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN118809478B/zh" target="_blank" rel="noopener noreferrer">CN118809478B</a></span><span class="pat-break">。</span></li>
+          <li><span class="pat-subject"><a class="proof" href="evidence/patent-cn119567131b.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="授权专利 · 薄壁工件装夹工装" title="查看薄壁工件装夹工装的授权记录" aria-label="薄壁工件装夹工装，查看授权专利记录">薄壁工件装夹工装</a></span><span class="pat-break">．</span><span class="pat-data">申请号：CN202411656119.4</span><span class="pat-break">，</span><span class="pat-data">授权公告号：<a class="pat" href="https://patents.google.com/patent/CN119567131B/zh" target="_blank" rel="noopener noreferrer">CN119567131B</a></span><span class="pat-break">。</span></li>
         </ol>
       </div>
     </section>
@@ -1051,7 +1051,7 @@
     <section class="row lineup" id="inventions">
       <h2><span>发明</span><span>专利</span></h2>
       <ol class="entries">
-        <li>苏宇锋、<b>邵航</b>、郭丹、李霞、田海港、王永坤、张龙、张家祥．<a class="proof" href="evidence/patent-cn115263663a.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="专利检索记录 · 一种气流能量收集器" title="查看专利检索记录 · 一种气流能量收集器" aria-label="一种气流能量收集器，查看专利检索记录 · 一种气流能量收集器">一种气流能量收集器</a>，2022 年，<a class="pat" href="https://patents.google.com/patent/CN115263663A/zh" target="_blank" rel="noopener noreferrer">CN115263663A</a><span class="credit">（学生第一作者）</span>。</li>
+        <li>苏宇锋、<b>邵航</b>、郭丹、李霞、田海港、王永坤、张龙、张家祥．<a class="proof" href="evidence/patent-cn115263663b.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="授权专利 · 一种气流能量收集器" title="查看一种气流能量收集器的授权记录" aria-label="一种气流能量收集器，查看授权专利记录">一种气流能量收集器</a>，2022 年公开，<time datetime="2024-08-20">2024 年 8 月 20 日</time>授权公告，<a class="pat" href="https://patents.google.com/patent/CN115263663B/zh" target="_blank" rel="noopener noreferrer">CN115263663B</a><span class="credit">（学生第一作者）</span>。</li>
         <li>付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树．一种梳齿型双层停车库，2019 年，<a class="pat" href="https://patents.google.com/patent/CN109797997A/zh" target="_blank" rel="noopener noreferrer">CN109797997A</a><span class="credit">（学生第一作者）</span>。</li>
       </ol>
     </section>
@@ -1200,12 +1200,13 @@
     // 小屏按中英文分行，宽屏恢复连续文本，使字距、换行与原文一致。
     const stackedResearch = window.matchMedia('screen and (max-width: 760px), screen and (pointer: coarse) and (max-width: 960px) and (max-height: 540px)');
     if (stackedResearch.addEventListener && Element.prototype.replaceChildren) {
-      document.querySelectorAll('#focus p, #projects .grant, #projects .terms, #patents p, #patents .granted li, .bibliography .venue').forEach(function (block) {
+      // 专利名称的预览链接保留同一节点，横竖屏切换只通过样式调整。
+      document.querySelectorAll('#focus p, #projects .grant, #projects .terms, #patents p, .bibliography .venue').forEach(function (block) {
         const rows = Array.from(block.childNodes);
         const prose = block.cloneNode(true);
         const layoutMarkers = block.closest('#focus, #projects')
           ? 'span:not([lang]):not(.project-id)'
-          : '.pat-field, .pat-break, .pat-name, .pat-subject, .issue-sep, .issue-info';
+          : '.pat-field, .pat-break, .pat-name, .issue-sep, .issue-info';
         prose.querySelectorAll(layoutMarkers).forEach(function (piece) {
           piece.replaceWith(...piece.childNodes);
         });
