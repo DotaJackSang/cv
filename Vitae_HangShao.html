@@ -549,6 +549,26 @@
       .mobile-index svg { height: 18px; width: 18px; }
     }
     @media print { .mobile-index, .byline-toggle { display: none; } }
+    #honours .awards { min-width: 0; }
+    #honours .awards li {
+      display: grid;
+      grid-template-columns: 7.25em minmax(0, 1fr);
+      column-gap: .65em;
+      align-items: baseline;
+      break-inside: avoid;
+    }
+    #honours .award-year { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    #honours .awards li + li { margin-top: .22em; }
+    #honours .stage + .stage li + li { margin-top: .45em; }
+    #honours .award-merit, #honours .award-phrase { white-space: nowrap; }
+    #honours .award-rank { display: block; }
+    #honours .stage + .stage li > span:last-child { display: block; text-wrap: balance; }
+    @media screen and (max-width: 620px) {
+      #honours .award-merit { display: block; }
+      #honours .stage + .stage li { display: block; }
+      #honours .stage + .stage .award-year { display: block; font-weight: 600; }
+      #honours .stage + .stage li + li { margin-top: .65em; }
+    }
   </style>
 </head>
 <body>
@@ -737,16 +757,18 @@
         <section class="stage">
           <h3>博士阶段</h3>
           <ul class="awards">
-            <li>一年级获<span class="accent">一等学业奖学金</span>，二至四年级均获<span class="accent">二等奖学金</span>。</li>
+            <li><span class="award-year">2023-2024学年</span><span>获<span class="accent">一等学业奖学金</span>。</span></li>
+            <li><span class="award-year">2024-2025学年</span><span>获<span class="accent">二等奖学金</span>。</span></li>
+            <li><span class="award-year">2025-2026学年</span><span>获<span class="accent">二等奖学金</span>。</span></li>
+            <li><span class="award-year">2026-2027学年</span><span>获<span class="accent">二等奖学金</span>。</span></li>
           </ul>
         </section>
         <section class="stage">
           <h3>硕士阶段</h3>
           <ul class="awards">
-            <li>2020 年入学时及 2020—2021、2021—2022 两个学年，均获<span class="accent">学科 A 类奖学金</span>。</li>
-            <li>2020—2021、2021—2022 两个学年，连续获评<span class="accent">郑州大学三好研究生</span>。</li>
-            <li>机电方向研究生综合测评（学硕与专硕合计）：2020—2021 学年<span class="accent">第一名</span>，2021—2022 学年<span class="accent">第二名</span>。</li>
-            <li>2023 年 5 月 17 日，郑州大学机械与动力工程学院校级优秀毕业生评选前四名，入选<span class="accent">省级优秀毕业生</span>。</li>
+            <li><span class="award-year">2020-2021学年</span><span>入学时和学年评定时均获<span class="accent">学科 A 类奖学金</span>，<span class="award-merit">获评<span class="accent">郑州大学三好研究生</span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span><span class="accent">第一名</span>。</span></span></li>
+            <li><span class="award-year">2021-2022学年</span><span>获<span class="accent">学科 A 类奖学金</span>，<span class="award-merit">获评<span class="accent">郑州大学三好研究生</span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span><span class="accent">第二名</span>。</span></span></li>
+            <li><span class="award-year">2022-2023学年</span><span>2023 年 5 月 17 日，在郑州大学机械与动力工程学院<span class="award-phrase">校级优秀毕业生评选</span>中位列前四，<span class="award-phrase">入选<span class="accent">省级优秀毕业生</span>。</span></span></li>
           </ul>
         </section>
       </div>
