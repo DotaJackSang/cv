@@ -486,6 +486,75 @@
       .contacts div { gap: .3em; }
       .education { grid-column: 1/-1; }
     }
+    :root { --proof-line: #b3a599; --proof-ink: #413a34; }
+
+    /* 支撑材料：普通链接也可以独立打开。 */
+    .resume .proof, .resume .study-file, .resume .record, #contests .news {
+      text-decoration: underline;
+      text-decoration-color: var(--proof-line);
+      text-underline-offset: .19em;
+      text-decoration-thickness: 1px;
+      text-decoration-skip-ink: auto;
+    }
+    .resume :is(.proof, .study-file, .record):is(:hover,:focus-visible), #contests .news:is(:hover,:focus-visible) {
+      color: var(--red); text-decoration-color: currentColor;
+    }
+    .resume .study-file { text-underline-offset: .15em; }
+    #contests .news, .paper-records {
+      font-size: .89em; color: var(--proof-ink); font-weight: 400; letter-spacing: normal;
+    }
+    #contests .news { display: inline-block; margin-left: .28em; line-height: 1.5; white-space: nowrap; }
+    #contests .news svg, .record svg { height: .84em; width: .84em; margin-left: .14em; vertical-align: -.02em; }
+    .paper-records { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25em 1.25em; margin: -.32em 0 .85em; }
+    .paper-records a { white-space: nowrap; }
+    #contests .award-proof { white-space: nowrap; }
+    .proof-modal:not([open]) { display: none; }
+    html:has(.proof-modal[open]) { overflow: hidden; }
+    .proof-modal {
+      padding: 0; margin: auto; border: 0; border-radius: 10px;
+      width: min(1110px, 94vw); max-width: calc(100vw - 2 * var(--inset-side, 0px) - 16px);
+      max-height: 94vh; max-height: calc(100dvh - var(--inset-top, 0px) - var(--inset-bottom, 0px) - 20px);
+      color: var(--ink); background: #fff; box-shadow: 0 12px 65px #0003;
+      font: 16px/1.45 var(--text); overflow: auto; overscroll-behavior: contain;
+    }
+    .proof-modal::backdrop { background: rgba(12,22,22,.72); }
+    .proof-bar, .proof-tools, .proof-pages { display: flex; gap: .5em; align-items: center; }
+    .proof-bar, .proof-tools { justify-content: space-between; padding: 6px 14px; }
+    .proof-bar h2 { font: 600 1.12em/1.42 var(--text); letter-spacing: 0; text-wrap: pretty; color: var(--proof-ink); }
+    .proof-modal :is(button,a) {
+      appearance: none; border: none; border-radius: 5px; padding: 0 9px; min-width: 44px; min-height: 44px;
+      font: inherit; background: transparent; color: var(--proof-ink); cursor: pointer; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .proof-modal button:disabled { opacity: .37; cursor: default; }
+    .proof-modal :is(button:enabled,a):hover { background: #f3f4f1; text-decoration: none; }
+    .proof-modal :is(button,a,.proof-pane):focus-visible { outline: 2px solid var(--proof-ink); outline-offset: -2px; }
+    .proof-modal .proof-close { flex: none; font: 28px/1 Arial,sans-serif; }
+    .proof-pane { background: #f6f5f2; overflow: auto; max-height: 72vh; max-height: min(75dvh,calc(100dvh - var(--inset-top,0px) - var(--inset-bottom,0px) - 160px)); }
+    .proof-pane img { margin: auto; display: block; height: auto; max-height: inherit; max-width: 100%; cursor: zoom-in; }
+    .proof-pane.magnified img { max-width: none; max-height: none; width: max(155%, min(1600px, 300vw)); cursor: zoom-out; }
+    .proof-pages { margin-right: auto; gap: 2px; }
+    .proof-pages[hidden] { display: none; }
+    .proof-pages output { font-size: .91em; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .proof-tools { justify-content: flex-end; flex-wrap: wrap; }
+    @media screen and (max-width: 760px) {
+      .paper-records { margin: 0 0 .72em; font-size: .92em; }
+      .proof-modal { width: calc(100vw - 16px); font-size: 15px; }
+      .proof-bar, .proof-tools { padding: 4px 6px; gap: 4px; }
+      .proof-bar h2 { padding-left: 6px; font-size: 1.05em; }
+      .proof-modal :is(button,a) { padding: 0 5px; }
+      #contests .proof { display: inline-block; max-width: calc(100% - 1em); vertical-align: baseline; }
+      #contests .news { line-height: 1.85; }
+    }
+    @media screen and (max-height: 520px) {
+      .proof-modal { width: auto; min-width: min(72vw, 620px); }
+      .proof-bar, .proof-tools { padding-block: 0; }
+      .proof-pane { max-height: calc(100vh - 128px); max-height: calc(100dvh - var(--inset-top,0px) - var(--inset-bottom,0px) - 116px); }
+    }
+    @media print {
+      .proof-modal, .paper-records, #contests .news { display: none !important; }
+      .resume .study-file, .resume .proof, #contests .proof { text-decoration: none; }
+    }
   </style>
 </head>
 <body>
@@ -516,19 +585,19 @@
           </div>
         </dl>
       </div>
-      <section class="education" aria-label="教育经历">
+      <section class="education" id="education" aria-label="教育经历">
         <div class="school">
-          <h2>北京航空航天大学</h2><span class="degree accent">博士在读</span>
+          <h2><a class="study-file" href="evidence/education-doctoral.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="学信网 · 博士学籍在线验证报告（PDF）" aria-label="北京航空航天大学，查看博士学籍在线验证报告（PDF，新窗口）">北京航空航天大学</a></h2><span class="degree accent">博士在读</span>
           <p class="period"><time datetime="2023-09">2023.09</time> 至今</p>
           <p class="major">机械工程及自动化学院<span class="point"> · </span><span class="expected">预计 <time datetime="2027-07">2027 年 7 月</time>毕业</span></p>
         </div>
         <div class="school">
-          <h2>郑州大学</h2><span class="degree">硕士</span>
+          <h2><a class="study-file" href="evidence/education-master.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="学信网 · 硕士学籍在线验证报告（PDF）" aria-label="郑州大学，查看硕士学籍在线验证报告（PDF，新窗口）">郑州大学</a></h2><span class="degree">硕士</span>
           <p class="period"><time datetime="2020-09">2020.09</time> — <time datetime="2023-07">2023.07</time></p>
           <p class="major">机械与动力工程学院<span class="point"> · </span>机械工程<span class="minor">（机械电子工程方向）</span></p>
         </div>
         <div class="school">
-          <h2>中原工学院</h2><span class="degree">本科</span>
+          <h2><a class="study-file" href="evidence/education-bachelor.pdf" type="application/pdf" target="_blank" rel="noopener noreferrer" title="学信网 · 本科学籍在线验证报告（PDF）" aria-label="中原工学院，查看本科学籍在线验证报告（PDF，新窗口）">中原工学院</a></h2><span class="degree">本科</span>
           <p class="period"><time datetime="2015-09">2015.09</time> — <time datetime="2019-07">2019.07</time></p>
           <p class="major">机电学院<span class="point"> · </span>机械电子工程</p>
         </div>
@@ -586,9 +655,9 @@
         <section class="stage">
           <h3>硕士阶段</h3>
           <ul class="awards">
-            <li><span class="award-year">2020-2021学年</span><span>入学时和学年评定时均获<span class="accent">学科 A 类奖学金</span>，<span class="award-merit">获评<span class="accent">郑州大学三好研究生</span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span>位列<span class="accent">第一名</span>。</span></span></li>
-            <li><span class="award-year">2021-2022学年</span><span>获<span class="accent">学科 A 类奖学金</span>，<span class="award-merit">获评<span class="accent">郑州大学三好研究生</span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span>位列<span class="accent">第二名</span>。</span></span></li>
-            <li><span class="award-year">2022-2023学年</span><span>2023 年 5 月 17 日，在郑州大学机械与动力工程学院<span class="award-phrase">校级优秀毕业生评选</span>中位列前四，<span class="award-phrase">入选<span class="accent">省级优秀毕业生</span>。</span></span></li>
+            <li><span class="award-year">2020-2021学年</span><span><a class="proof" href="evidence/scholarship-2020.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2020 年 · 硕士研究生学业奖学金" title="查看2020 年 · 硕士研究生学业奖学金" aria-label="入学时，查看2020 年 · 硕士研究生学业奖学金">入学时</a>和<a class="proof" href="evidence/scholarship-2021.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2021 年 · 硕士研究生学业奖学金" title="查看2021 年 · 硕士研究生学业奖学金" aria-label="学年评定时，查看2021 年 · 硕士研究生学业奖学金">学年评定时</a>均获<span class="accent">学科 A 类奖学金</span>，<span class="award-merit">获评<span class="accent"><a class="proof" href="evidence/merit-2020-21.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2020-2021学年 · 郑州大学三好研究生" title="查看2020-2021学年 · 郑州大学三好研究生" aria-label="郑州大学三好研究生，查看2020-2021学年 · 郑州大学三好研究生">郑州大学三好研究生</a></span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span>位列<span class="accent">第一名</span>。</span></span></li>
+            <li><span class="award-year">2021-2022学年</span><span>获<span class="accent"><a class="proof" href="evidence/scholarship-2022.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2022 年 · 硕士研究生学业奖学金" title="查看2022 年 · 硕士研究生学业奖学金" aria-label="学科 A 类奖学金，查看2022 年 · 硕士研究生学业奖学金">学科 A 类奖学金</a></span>，<span class="award-merit">获评<span class="accent"><a class="proof" href="evidence/merit-2021-22.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2021-2022学年 · 郑州大学三好研究生" title="查看2021-2022学年 · 郑州大学三好研究生" aria-label="郑州大学三好研究生，查看2021-2022学年 · 郑州大学三好研究生">郑州大学三好研究生</a></span>；</span><span class="award-rank">机电方向研究生综合测评<span class="award-phrase">（学硕与专硕合计）</span>位列<span class="accent">第二名</span>。</span></span></li>
+            <li><span class="award-year">2022-2023学年</span><span>2023 年 5 月 17 日，在郑州大学机械与动力工程学院<span class="award-phrase"><a class="proof" href="evidence/graduate-zzu.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2023 届 · 郑州大学优秀应届毕业研究生" title="查看2023 届 · 郑州大学优秀应届毕业研究生" aria-label="校级优秀毕业生，查看2023 届 · 郑州大学优秀应届毕业研究生">校级优秀毕业生</a>评选</span>中位列前四，<span class="award-phrase">入选<span class="accent"><a class="proof" href="evidence/graduate-henan.jpg" target="_blank" rel="noopener noreferrer" data-group="荣誉奖项" data-caption="2023 届 · 河南省优秀大中专毕业生" title="查看2023 届 · 河南省优秀大中专毕业生" aria-label="省级优秀毕业生，查看2023 届 · 河南省优秀大中专毕业生">省级优秀毕业生</a></span>。</span></span></li>
           </ul>
         </section>
       </div>
@@ -599,16 +668,16 @@
         <section class="stage">
           <h3>硕士阶段</h3>
           <ol class="entries">
-            <li>王天航、程书晗、<b>邵航</b>、王永坤、常振．<a href="https://www5.zzu.edu.cn/yjscx/info/1025/1504.htm" target="_blank" rel="noopener noreferrer">微型抗磁悬浮气流能量采集器</a>．“杰瑞杯”第八届中国研究生能源装备创新设计大赛<span class="accent">全国三等奖</span>。</li>
-            <li><b>邵航</b>、王永坤、张龙、张家祥、李玫．微型抗磁悬浮气流能量采集器．2022 年中国大学生机械工程创新创意大赛“明石杯”微纳传感技术与智能应用赛初赛<span class="accent">省级二等奖</span>。</li>
-            <li><b>邵航</b>、王永坤、张龙、张家祥、李玫．<a href="https://cpipc.acge.org.cn/cw/contestNews/detail/7/2c90801584d24a80018538b64f651bb2?page=4" target="_blank" rel="noopener noreferrer">基于抗磁悬浮的气流能量采集器</a>．“车谷杯”第九届中国研究生能源装备创新设计大赛<span class="accent">全国三等奖</span>。</li>
+            <li>王天航、程书晗、<b>邵航</b>、王永坤、常振．<a class="proof" href="evidence/jereh-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杰瑞杯” · 微型抗磁悬浮气流能量采集器" title="查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器" aria-label="微型抗磁悬浮气流能量采集器，查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器">微型抗磁悬浮气流能量采集器</a>．“杰瑞杯”第八届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。<a class="news" href="https://www5.zzu.edu.cn/yjscx/info/1025/1504.htm" target="_blank" rel="noopener noreferrer" aria-label="“杰瑞杯” · 微型抗磁悬浮气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
+            <li><b>邵航</b>、王永坤、张龙、张家祥、李玫．<a class="proof" href="evidence/mingshi-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“明石杯” · 微型抗磁悬浮气流能量采集器" title="查看“明石杯” · 微型抗磁悬浮气流能量采集器" aria-label="微型抗磁悬浮气流能量采集器，查看“明石杯” · 微型抗磁悬浮气流能量采集器">微型抗磁悬浮气流能量采集器</a>．2022 年中国大学生机械工程创新创意大赛“明石杯”微纳传感技术与智能应用赛初赛<span class="accent">省级二等奖</span>。</li>
+            <li><b>邵航</b>、王永坤、张龙、张家祥、李玫．<a class="proof" href="evidence/chegu-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“车谷杯” · 基于抗磁悬浮的气流能量采集器" title="查看“车谷杯” · 基于抗磁悬浮的气流能量采集器" aria-label="基于抗磁悬浮的气流能量采集器，查看“车谷杯” · 基于抗磁悬浮的气流能量采集器">基于抗磁悬浮的气流能量采集器</a>．“车谷杯”第九届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。<a class="news" href="https://cpipc.acge.org.cn/cw/contestNews/detail/7/2c90801584d24a80018538b64f651bb2?page=4" target="_blank" rel="noopener noreferrer" aria-label="“车谷杯” · 基于抗磁悬浮的气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
           </ol>
         </section>
         <section class="stage">
           <h3>本科阶段</h3>
           <ol class="entries">
-            <li><b>邵航</b>、明新宇、王世帅、赵国明、王建树．<a href="https://www.zut.edu.cn/info/1041/21200.htm" target="_blank" rel="noopener noreferrer">“魔梳”停车库</a>．“杭州未来科技城杯”第八届全国大学生机械创新设计大赛<span class="accent">全国一等奖</span>。</li>
-            <li><b>邵航</b>、明新宇、刘子旭、赵国明、徐杰．“魔梳”停车库．第八届全国大学生机械创新设计大赛慧鱼组（2018）竞赛暨第十届全国慧鱼工程技术创新大赛<span class="accent">省级一等奖</span>。</li>
+            <li><b>邵航</b>、明新宇、王世帅、赵国明、王建树．<a class="proof" href="evidence/parking-national.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杭州未来科技城杯” · “魔梳”停车库" title="查看“杭州未来科技城杯” · “魔梳”停车库" aria-label="“魔梳”停车库，查看“杭州未来科技城杯” · “魔梳”停车库">“魔梳”停车库</a>．“杭州未来科技城杯”第八届全国大学生机械创新设计大赛<span class="award-proof"><span class="accent">全国一等奖</span>。<a class="news" href="https://www.zut.edu.cn/info/1041/21200.htm" target="_blank" rel="noopener noreferrer" aria-label="“杭州未来科技城杯” · “魔梳”停车库，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
+            <li><b>邵航</b>、明新宇、刘子旭、赵国明、徐杰．<a class="proof" href="evidence/parking-fischertechnik.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="慧鱼组 · “魔梳”停车库" title="查看慧鱼组 · “魔梳”停车库" aria-label="“魔梳”停车库，查看慧鱼组 · “魔梳”停车库">“魔梳”停车库</a>．第八届全国大学生机械创新设计大赛慧鱼组（2018）竞赛暨第十届全国慧鱼工程技术创新大赛<span class="accent">省级一等奖</span>。</li>
           </ol>
         </section>
       </div>
@@ -628,14 +697,14 @@
     <section class="row lineup" id="utility">
       <h2><span>实用</span><span>新型</span><span>专利</span></h2>
       <ol class="entries">
-        <li><b>邵航</b>、苏宇锋．一种家用门把手，2021 年，<a class="pat" href="https://patents.google.com/patent/CN214740517U/zh" target="_blank" rel="noopener noreferrer">CN214740517U</a><span class="credit">（学生第一作者）</span>。</li>
+        <li><b>邵航</b>、苏宇锋．<a class="proof" href="evidence/patent-cn214740517u.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="专利检索记录 · 一种家用门把手" title="查看专利检索记录 · 一种家用门把手" aria-label="一种家用门把手，查看专利检索记录 · 一种家用门把手">一种家用门把手</a>，2021 年，<a class="pat" href="https://patents.google.com/patent/CN214740517U/zh" target="_blank" rel="noopener noreferrer">CN214740517U</a><span class="credit">（学生第一作者）</span>。</li>
         <li>付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树．一种老旧小区双层停车库，2019 年，<a class="pat" href="https://patents.google.com/patent/CN209670424U/zh" target="_blank" rel="noopener noreferrer">CN209670424U</a><span class="credit">（学生第一作者）</span>。</li>
       </ol>
     </section>
     <section class="row lineup" id="inventions">
       <h2><span>发明</span><span>专利</span></h2>
       <ol class="entries">
-        <li>苏宇锋、<b>邵航</b>、郭丹、李霞、田海港、王永坤、张龙、张家祥．一种气流能量收集器，2022 年，<a class="pat" href="https://patents.google.com/patent/CN115263663A/zh" target="_blank" rel="noopener noreferrer">CN115263663A</a><span class="credit">（学生第一作者）</span>。</li>
+        <li>苏宇锋、<b>邵航</b>、郭丹、李霞、田海港、王永坤、张龙、张家祥．<a class="proof" href="evidence/patent-cn115263663a.png" target="_blank" rel="noopener noreferrer" data-group="专利检索记录" data-caption="专利检索记录 · 一种气流能量收集器" title="查看专利检索记录 · 一种气流能量收集器" aria-label="一种气流能量收集器，查看专利检索记录 · 一种气流能量收集器">一种气流能量收集器</a>，2022 年，<a class="pat" href="https://patents.google.com/patent/CN115263663A/zh" target="_blank" rel="noopener noreferrer">CN115263663A</a><span class="credit">（学生第一作者）</span>。</li>
         <li>付晓莉、杨树峰、张伟杰、车江宁、<b>邵航</b>、明新宇、王世帅、赵国明、王建树．一种梳齿型双层停车库，2019 年，<a class="pat" href="https://patents.google.com/patent/CN109797997A/zh" target="_blank" rel="noopener noreferrer">CN109797997A</a><span class="credit">（学生第一作者）</span>。</li>
       </ol>
     </section>
@@ -717,6 +786,7 @@
     <!-- 硕士 SCI：先第一作者，再其他作者；组内按 Q1 至 Q4、Top 优先、同一年度影响因子降序、出版日期从新到旧。 -->
     <section id="masters" class="collection">
       <h3>硕士阶段 <span>科学引文索引 (SCI) 论文共 6 篇，其中 3 篇为第一作者论文。</span></h3>
+      <p class="paper-records"><a class="proof" href="evidence/papers-orcid.png" target="_blank" rel="noopener noreferrer" data-group="论文收录记录" data-caption="硕士阶段 · 三篇第一作者论文的 ORCID 收录记录" title="查看硕士阶段 · 三篇第一作者论文的 ORCID 收录记录" aria-label="第一作者论文收录记录，查看硕士阶段 · 三篇第一作者论文的 ORCID 收录记录">第一作者论文收录记录</a><a class="record" href="https://orcid.org/0000-0002-8888-0537" target="_blank" rel="noopener noreferrer" aria-label="查看邵航的 ORCID 公开学术档案">ORCID 主页<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></p>
       <ol class="entries bibliography">
         <li id="msc-1">
           <div class="paper-title"><span lang="en"><a class="paper-link" href="https://doi.org/10.1109/JSEN.2023.3275974" target="_blank" rel="noopener noreferrer" title="查看论文 · DOI: 10.1109/JSEN.2023.3275974">Airflow Energy Harvester Based on Diamagnetic Levitation Structure With Double Stabilizing Magnets</a></span></div>
@@ -856,6 +926,86 @@
     window.addEventListener('resize',refresh);
     window.addEventListener('pageshow',refresh);
     updateIndex();
+  })();
+</script>
+<dialog class="proof-modal" aria-labelledby="proof-title">
+  <header class="proof-bar">
+    <h2 id="proof-title" aria-live="polite">支撑材料</h2>
+    <button type="button" class="proof-close" aria-label="关闭预览" autofocus>×</button>
+  </header>
+  <div class="proof-pane" tabindex="0" role="region" aria-label="材料预览"><img alt=""></div>
+  <div class="proof-tools">
+    <div class="proof-pages">
+      <button type="button" class="proof-prev">上一份</button>
+      <output aria-label="当前页"></output>
+      <button type="button" class="proof-next">下一份</button>
+    </div>
+    <button type="button" class="proof-zoom" aria-pressed="false">放大</button>
+    <a class="proof-open" target="_blank" rel="noopener noreferrer">单独打开</a>
+  </div>
+</dialog>
+<script>
+  (function () {
+    const view = document.querySelector('.proof-modal');
+    if (!view || !view.showModal) return;
+    const title = view.querySelector('#proof-title');
+    const pane = view.querySelector('.proof-pane');
+    const photo = pane.querySelector('img');
+    const zoom = view.querySelector('.proof-zoom');
+    const previous = view.querySelector('.proof-prev');
+    const next = view.querySelector('.proof-next');
+    const full = view.querySelector('.proof-open');
+    const proofs = Array.from(document.querySelectorAll('main a.proof'));
+    let items = [], cursor = 0;
+
+    function size(large) {
+      pane.classList.toggle('magnified', large);
+      zoom.setAttribute('aria-pressed', String(large));
+      zoom.textContent = large ? '还原' : '放大';
+      pane.scrollTop = large ? (pane.scrollHeight - pane.clientHeight) / 2 : 0;
+      pane.scrollLeft = large ? (pane.scrollWidth - pane.clientWidth) / 2 : 0;
+    }
+    function show(index) {
+      if (index < 0 || index >= items.length) return;
+      cursor = index;
+      const item = items[index];
+      title.textContent = photo.alt = item.dataset.caption;
+      full.href = item.href;
+      photo.src = item.href;
+      view.querySelector('output').textContent = (index + 1) + ' / ' + items.length;
+      view.querySelector('.proof-pages').hidden = items.length < 2;
+      previous.disabled = index === 0;
+      next.disabled = index === items.length - 1;
+      size(false);
+    }
+    proofs.forEach(function (link) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', function (event) {
+        if (event.defaultPrevented || event.button || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return;
+        items = proofs.filter(function (it) { return it.dataset.group === link.dataset.group; });
+        show(items.indexOf(link));
+        view.showModal();
+        event.preventDefault();
+      });
+    });
+    previous.onclick = function () { show(cursor - 1); };
+    next.onclick = function () { show(cursor + 1); };
+    photo.onclick = zoom.onclick = function () { size(!pane.classList.contains('magnified')); };
+    view.querySelector('.proof-close').onclick = function () { view.close(); };
+    view.addEventListener('click', function (e) {
+      if (e.target !== view) return;
+      const rect = view.getBoundingClientRect();
+      if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) view.close();
+    });
+    view.addEventListener('keydown', function (e) {
+      if (pane.classList.contains('magnified')) return;
+      if (e.key === 'ArrowLeft') show(cursor - 1);
+      if (e.key === 'ArrowRight') show(cursor + 1);
+    });
+    view.addEventListener('close', function () {
+      photo.removeAttribute('src');
+      full.removeAttribute('href');
+    });
   })();
 </script>
 </body>
