@@ -604,7 +604,10 @@
         margin-top: .4em; line-height: 1.76; text-wrap: pretty; line-break: strict;
       }
       #projects .grant-master .partner { display: block; }
-      #projects .grant-description { text-wrap: balance; }
+      #projects .grant .term-name, #projects .grant-description { text-wrap: wrap; }
+      #projects .grant .term-en, #projects .keyword-pair .term-en {
+        text-wrap: wrap; text-justify: inter-word; hyphens: none;
+      }
       #projects .stage:first-of-type .grant + li { margin-top: 1em; }
       #projects .project-id {
         display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6em; margin-top: .2em;
@@ -636,7 +639,7 @@
         border-top: 1px solid var(--faint); margin-top: .88rem; padding-top: .72rem;
       }
     }
-    /* 只对齐研究方向的自然段。手机上的双语题名、项目编号和关键词仍靠左。 */
+    /* 研究方向的说明段落两端对齐，末行保留自然字距。 */
     @media screen {
       #focus.split-research .research-topic, #focus .focus-description {
         text-align: justify; text-align-last: left;
@@ -645,9 +648,6 @@
       }
       #focus.split-research .research-topic { text-justify: auto; }
       #focus .focus-description { text-justify: inter-character; }
-    }
-    @media screen and (min-width: 360px) and (max-width: 485px) {
-      #projects .foundation-name { display: block; }
     }
     @media screen and (max-width: 359px) {
       #projects .keyword-pair { column-gap: .4em; }
@@ -784,13 +784,15 @@
     /* Show just the doctoral work in the supplied ORCID screenshot. */
     .proof-pane img[src$="/doctoral-orcid.png"] { aspect-ratio: 729 / 214; object-fit: cover; object-position: 50% 20.31%; max-height: none; }
     .proof-pane:not(.magnified) img[src$="/doctoral-orcid.png"] { width: min(100%, 920px); }
-    /* 竞赛续行与首行共用正文边界；编号在外侧，末行保留自然字距。 */
+    /* 课题、关键词与竞赛共用两端对齐规则，续行与首行齐头，末行不拉伸。 */
     @media screen {
       #contests .entries { min-width: 0; }
-      #contests .entries > li {
+      #projects .grant, #projects .terms, #contests .entries > li {
         text-align: justify; text-align-last: left; text-justify: inter-character;
         line-break: strict; word-break: normal; text-wrap: wrap;
       }
+      #projects .grant, #projects .terms { text-spacing-trim: trim-start; }
+      #projects .terms .term-name { white-space: nowrap; }
       #contests .entries > li::before { text-align: left; }
     }
     @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-width: 960px) and (max-height: 540px) {
@@ -1379,7 +1381,7 @@
         const rows = Array.from(block.childNodes);
         const prose = block.cloneNode(true);
         const layoutMarkers = block.closest('#focus, #projects')
-          ? 'span:not([lang]):not(.project-id)'
+          ? 'span:not([lang]):not(.project-id):not(.terms .term-name)'
           : '.issue-sep, .issue-info';
         prose.querySelectorAll(layoutMarkers).forEach(function (piece) {
           piece.replaceWith(...piece.childNodes);
