@@ -792,7 +792,13 @@
         line-break: strict; word-break: normal; text-wrap: wrap;
       }
       #contests .entries > li::before { text-align: left; }
-      #contests .award-proof { white-space: normal; }
+    }
+    @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-width: 960px) and (max-height: 540px) {
+      #contests .proof { display: inline; white-space: normal; }
+      #contests .contest-links {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0 .85em; text-align: left;
+      }
+      #contests .contest-links > a { margin-inline-start: 0; }
     }
     @media print { #contests .award-proof { white-space: nowrap; } }
     .proof-modal:not([open]) { display: none; }
@@ -830,7 +836,6 @@
       .proof-bar, .proof-tools { padding: 4px 6px; gap: 4px; }
       .proof-bar h2 { padding-left: 6px; font-size: 1.05em; }
       .proof-modal :is(button,a) { padding: 0 5px; }
-      #contests .proof { display: inline; white-space: normal; }
       #contests .news { line-height: 1.85; }
     }
     @media screen and (max-height: 520px) {
@@ -1155,16 +1160,16 @@
         <section class="stage">
           <h3>硕士阶段</h3>
           <ol class="entries">
-            <li>王天航、程书晗、<b>邵航</b>、王永坤、常振．<a class="proof" href="evidence/jereh-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杰瑞杯” · 微型抗磁悬浮气流能量采集器" title="查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器" aria-label="微型抗磁悬浮气流能量采集器，查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器">微型抗磁悬浮气流能量采集器</a>．“杰瑞杯”第八届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。<a class="news" href="https://www5.zzu.edu.cn/yjscx/info/1025/1504.htm" target="_blank" rel="noopener noreferrer" aria-label="“杰瑞杯” · 微型抗磁悬浮气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
+            <li>王天航、程书晗、<b>邵航</b>、王永坤、常振．<a class="proof" href="evidence/jereh-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杰瑞杯” · 微型抗磁悬浮气流能量采集器" title="查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器" aria-label="微型抗磁悬浮气流能量采集器，查看“杰瑞杯” · 微型抗磁悬浮气流能量采集器">微型抗磁悬浮气流能量采集器</a>．“杰瑞杯”第八届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。</span><span class="contest-links"><a class="news" href="https://www5.zzu.edu.cn/yjscx/info/1025/1504.htm" target="_blank" rel="noopener noreferrer" aria-label="“杰瑞杯” · 微型抗磁悬浮气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
             <li><b>邵航</b>、王永坤、张龙、张家祥、李琰．<a class="proof" href="evidence/mingshi-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“明石杯” · 微型抗磁悬浮气流能量采集器" title="查看“明石杯” · 微型抗磁悬浮气流能量采集器" aria-label="微型抗磁悬浮气流能量采集器，查看“明石杯” · 微型抗磁悬浮气流能量采集器">微型抗磁悬浮气流能量采集器</a>．2022 年中国大学生机械工程创新创意大赛“明石杯”微纳传感技术与智能应用赛初赛<span class="accent">省级二等奖</span>。</li>
-            <li><b>邵航</b>、王永坤、张龙、张家祥、李琰．<a class="proof" href="evidence/chegu-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“车谷杯” · 基于抗磁悬浮的气流能量采集器" title="查看“车谷杯” · 基于抗磁悬浮的气流能量采集器" aria-label="基于抗磁悬浮的气流能量采集器，查看“车谷杯” · 基于抗磁悬浮的气流能量采集器">基于抗磁悬浮的气流能量采集器</a>．“车谷杯”第九届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。<a class="news" href="https://cpipc.acge.org.cn/cw/contestNews/detail/7/2c90801584d24a80018538b64f651bb2?page=4" target="_blank" rel="noopener noreferrer" aria-label="“车谷杯” · 基于抗磁悬浮的气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
+            <li><b>邵航</b>、王永坤、张龙、张家祥、李琰．<a class="proof" href="evidence/chegu-cup.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“车谷杯” · 基于抗磁悬浮的气流能量采集器" title="查看“车谷杯” · 基于抗磁悬浮的气流能量采集器" aria-label="基于抗磁悬浮的气流能量采集器，查看“车谷杯” · 基于抗磁悬浮的气流能量采集器">基于抗磁悬浮的气流能量采集器</a>．“车谷杯”第九届中国研究生能源装备创新设计大赛<span class="award-proof"><span class="accent">全国三等奖</span>。</span><span class="contest-links"><a class="news" href="https://cpipc.acge.org.cn/cw/contestNews/detail/7/2c90801584d24a80018538b64f651bb2?page=4" target="_blank" rel="noopener noreferrer" aria-label="“车谷杯” · 基于抗磁悬浮的气流能量采集器，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span></li>
           </ol>
         </section>
         <section class="stage">
           <h3>本科阶段</h3>
           <ol class="entries">
-            <li><b>邵航</b>、明新宇、王世帅、赵国明、王建树．<a class="proof" href="evidence/parking-national.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杭州未来科技城杯” · “魔梳”停车库" title="查看“杭州未来科技城杯” · “魔梳”停车库" aria-label="“魔梳”停车库，查看“杭州未来科技城杯” · “魔梳”停车库">“魔梳”停车库</a>．“杭州未来科技城杯”第八届全国大学生机械创新设计大赛<span class="award-proof"><span class="accent">全国一等奖</span>。<a class="news" href="https://www.zut.edu.cn/info/1041/21200.htm" target="_blank" rel="noopener noreferrer" aria-label="“杭州未来科技城杯” · “魔梳”停车库，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a></span><a class="film-link" href="media/moshu-parking-garage.mp4" target="_blank" rel="noopener noreferrer" data-video="“魔梳”停车库" aria-label="播放“魔梳”停车库作品视频，时长01:52"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M2 1.5 Q2 .6 3 1.1 L13 6.4 Q14 7 13 7.6 L3 12.9 Q2 13.4 2 12.5Z"/></svg>作品视频</a></li>
-            <li><b>邵航</b>、明新宇、刘子旭、赵国明、徐杰．<a class="proof" href="evidence/parking-fischertechnik.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="慧鱼组 · “魔梳”停车库" title="查看慧鱼组 · “魔梳”停车库" aria-label="“魔梳”停车库，查看慧鱼组 · “魔梳”停车库">“魔梳”停车库</a>．第八届全国大学生机械创新设计大赛慧鱼组（2018）竞赛暨第十届全国慧鱼工程技术创新大赛<span class="accent">省级一等奖</span>。<a class="film-link" href="media/moshu-parking-garage.mp4" target="_blank" rel="noopener noreferrer" data-video="“魔梳”停车库" aria-label="播放“魔梳”停车库作品视频，时长01:52"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M2 1.5 Q2 .6 3 1.1 L13 6.4 Q14 7 13 7.6 L3 12.9 Q2 13.4 2 12.5Z"/></svg>作品视频</a></li>
+            <li><b>邵航</b>、明新宇、王世帅、赵国明、王建树．<a class="proof" href="evidence/parking-national.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="“杭州未来科技城杯” · “魔梳”停车库" title="查看“杭州未来科技城杯” · “魔梳”停车库" aria-label="“魔梳”停车库，查看“杭州未来科技城杯” · “魔梳”停车库">“魔梳”停车库</a>．“杭州未来科技城杯”第八届全国大学生机械创新设计大赛<span class="award-proof"><span class="accent">全国一等奖</span>。</span><span class="contest-links"><a class="news" href="https://www.zut.edu.cn/info/1041/21200.htm" target="_blank" rel="noopener noreferrer" aria-label="“杭州未来科技城杯” · “魔梳”停车库，相关报道">相关报道<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="film-link" href="media/moshu-parking-garage.mp4" target="_blank" rel="noopener noreferrer" data-video="“魔梳”停车库" aria-label="播放“魔梳”停车库作品视频，时长01:52"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M2 1.5 Q2 .6 3 1.1 L13 6.4 Q14 7 13 7.6 L3 12.9 Q2 13.4 2 12.5Z"/></svg>作品视频</a></span></li>
+            <li><b>邵航</b>、明新宇、刘子旭、赵国明、徐杰．<a class="proof" href="evidence/parking-fischertechnik.jpg" target="_blank" rel="noopener noreferrer" data-group="竞赛获奖" data-caption="慧鱼组 · “魔梳”停车库" title="查看慧鱼组 · “魔梳”停车库" aria-label="“魔梳”停车库，查看慧鱼组 · “魔梳”停车库">“魔梳”停车库</a>．第八届全国大学生机械创新设计大赛慧鱼组（2018）竞赛暨第十届全国慧鱼工程技术创新大赛<span class="accent">省级一等奖</span>。<span class="contest-links"><a class="film-link" href="media/moshu-parking-garage.mp4" target="_blank" rel="noopener noreferrer" data-video="“魔梳”停车库" aria-label="播放“魔梳”停车库作品视频，时长01:52"><svg aria-hidden="true" viewBox="0 0 14 14"><path d="M2 1.5 Q2 .6 3 1.1 L13 6.4 Q14 7 13 7.6 L3 12.9 Q2 13.4 2 12.5Z"/></svg>作品视频</a></span></li>
           </ol>
         </section>
       </div>
