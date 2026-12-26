@@ -342,8 +342,7 @@
       .row, .stage { display: block; }
       .row, .gallery { padding-block: 1.22em; }
       .stage h3 { margin-bottom: .21em; }
-      .row:not(#focus) h2 { display: flex; align-items: center; margin-bottom: .71em; }
-      .row:not(#focus) h2::after { width: 1.8em; height: 2px; margin: .05em 0 0 .64em; }
+      .row:not(#focus) h2 { margin-bottom: .71em; }
       .entries li, .pat-common { padding-left: 1.65em; }
       .entries li + li { margin-top: .78em; }
       .awards li + li { margin-top: .43em; }
@@ -641,10 +640,11 @@
       #focus #projects .stage { min-width: 0; }
       #focus #projects .stage + .stage { margin-top: 1.6em; }
       #focus #projects h3 {
-        display: flex; align-items: center; gap: .7em;
-        font-size: 1.12em; line-height: 1.5; margin: 0 0 .45em;
+        width: fit-content; font-size: 1.12em; line-height: 1.5; margin: 0 0 .45em;
       }
-      #focus #projects h3::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+      #focus #projects h3::after {
+        content: ""; display: block; width: 100%; height: 2px; margin-top: .2em; background: var(--ribbon);
+      }
       #focus #projects h4, #focus #projects .keyword-label {
         color: var(--soft); font: 600 .95em/1.55 var(--text);
         margin: 0 0 .34em; padding: 0; letter-spacing: .04em;
@@ -676,13 +676,17 @@
         scroll-padding-block: var(--inset-top) calc(var(--tab-size) + var(--inset-bottom) + 12px);
       }
       .resume { padding-bottom: calc(var(--tab-size) + var(--inset-bottom) + 28px); }
-      /* 作品、论文和审稿的短线只放在标题下方，不延伸至作品说明。 */
+      /* 手机标题按文字自身宽度画线，作品说明不计入线长。 */
       #works > h2 { align-items: baseline; flex-wrap: wrap; row-gap: .4em; }
-      #works > h2::after { content: none; }
+      #works > h2::after, .collection h3::after { content: none; }
       #works > h2 > span { white-space: nowrap; }
-      #review.row > h2 { display: block; }
-      #works > h2 > span::after, .paper-heading h2::after, #review.row > h2::after {
-        content: ""; display: block; width: 1.8em; height: 2px; margin: .3em 0 0; background: var(--ribbon);
+      .study-title, .family > h2, #focus > h2, .row:not(#focus) > h2,
+      #works > h2 > span, .paper-heading > h2 {
+        display: block; width: fit-content;
+      }
+      .study-title::after, .family > h2::after, #focus > h2::after, .row:not(#focus) > h2::after,
+      #works > h2 > span::after, .paper-heading > h2::after {
+        content: ""; display: block; width: 100%; height: 3px; margin: .3em 0 0; background: var(--ribbon);
       }
       .mobile-index { padding-inline: max(6px, var(--inset-side)); padding-bottom: var(--inset-bottom); }
       .mobile-index a { min-height: var(--tab-size); gap: 3px; }
