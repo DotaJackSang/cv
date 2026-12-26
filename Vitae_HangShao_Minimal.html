@@ -576,7 +576,7 @@
     }
     #name { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .36em; }
     #name [lang="en"] { font-size: inherit; white-space: nowrap; }
-    #focus .focus-tooling, #focus .focus-tooling + .focus-description { display: block; }
+    #focus .doctoral-focus .focus-level, #focus .doctoral-focus .term-en { display: inline; }
     #contests .film-link, .movie-duration {
       display: inline-flex; align-items: center; gap: .26em; white-space: nowrap; vertical-align: baseline;
       margin-inline-start: .36em; color: var(--proof-ink); font: 500 .9em/1.6 var(--text);
@@ -680,7 +680,7 @@
     <section class="row" id="focus">
       <h2>方向</h2>
       <div>
-        <p><span class="focus-level">博士阶段</span><span class="focus-subject"><span class="inline-mark">的研究方向为</span><span class="term-name">薄壁动力学机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span><span class="inline-mark">）。</span></span><span class="focus-subject focus-tooling"><span class="inline-mark">应用方向为</span><span class="term-name">薄壁动力学工装</span><span class="inline-mark">（</span><span class="term-en" lang="en">Thin-Walled Dynamics Tooling</span><span class="inline-mark">）。</span></span><span class="focus-description"><span class="sentence">许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。</span><span class="sentence">研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</span></span></p>
+        <p class="doctoral-focus"><span class="focus-level">博士阶段</span>的研究重点为薄壁动力学机理（<span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span>），以及针对其机理设计薄壁动力学工装（<span class="term-en" lang="en">Design of Thin-Walled Dynamics Tooling</span>）。许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</p>
         <p><span class="focus-level">硕士阶段</span><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester</span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
       </div>
     </section>
@@ -699,7 +699,7 @@
           <h3>硕士阶段</h3>
           <div class="grant-overview">
             <p class="grant grant-master"><span class="term-name">国家自然科学基金委员会 (NSFC)<span class="partner"> 与河南省联合基金项目</span></span><span class="project-id"><span class="inline-mark">（</span><span class="grant-code">U1904169</span><span class="inline-mark">）</span></span><br><span class="grant-description">“采用抗磁悬浮转子的气流能量采集器机理与能源器件研究”</span></p>
-            <p class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name"><span class="push-pull">推拉式</span>抗磁悬浮结构</span><span class="inline-mark">（</span><span class="term-en" lang="en">Push–Pull Diamagnetic Levitation Structure</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">磁弹簧刚度</span><span class="inline-mark">（</span><span class="term-en" lang="en">Magnetic Spring Stiffness</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">气流能量收集</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvesting</span><span class="inline-mark">）。</span></span></p>
+            <p class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name"><span class="push-pull">推挽式</span>抗磁悬浮结构</span><span class="inline-mark">（</span><span class="term-en" lang="en">Push–Pull Diamagnetic Levitation Structure</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">磁弹簧刚度</span><span class="inline-mark">（</span><span class="term-en" lang="en">Magnetic Spring Stiffness</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">气流能量收集</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvesting</span><span class="inline-mark">）。</span></span></p>
           </div>
         </section>
       </div>
@@ -970,7 +970,7 @@
         const rows = Array.from(block.childNodes);
         const prose = block.cloneNode(true);
         const layoutMarkers = block.closest('#focus, #projects')
-          ? 'span:not([lang]):not(.project-id):not(.focus-tooling)'
+          ? 'span:not([lang]):not(.project-id)'
           : '.issue-sep, .issue-info';
         prose.querySelectorAll(layoutMarkers).forEach(function (piece) {
           piece.replaceWith(...piece.childNodes);
