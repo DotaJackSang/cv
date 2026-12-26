@@ -568,6 +568,11 @@
       #honours .stage + .stage .award-year { display: block; font-weight: 600; }
       #honours .stage + .stage li + li { margin-top: .65em; }
     }
+    /* 手机默认按学段排版。宽屏与打印将课题放回独立栏目。 */
+    #focus:not(.split-research) > .direction-title, #focus.split-research > .research-title,
+    #focus #projects > h2, #focus #projects .focus-level, #projects .stage > h4 { display: none; }
+    #focus #projects .stage, #focus #projects .stage > h4 { display: block; }
+    #focus #projects { display: block; margin: 0; padding: 0; border: 0; }
     /* 在窄屏上分列中英文术语；宽屏与打印保留原有行内注释。 */
     @media screen and (max-width: 760px), screen and (pointer: coarse) and (max-width: 960px) and (max-height: 540px) {
       #focus .inline-mark, #projects .inline-mark, #projects .grant br { display: none; }
@@ -610,9 +615,7 @@
       }
       #projects .keyword-pair + .keyword-pair { margin-top: .25em; }
       #projects .keyword-pair .term-en { font-size: .94em; overflow-wrap: normal; }
-      #focus #projects { display: block; margin: 0; padding: 0; border: 0; }
-      #focus #projects > h2, #focus #projects .focus-level { display: none; }
-      #focus #projects .stage { display: block; min-width: 0; }
+      #focus #projects .stage { min-width: 0; }
       #focus #projects .stage + .stage { margin-top: 1.6em; }
       #focus #projects h3 {
         display: flex; align-items: center; gap: .7em;
@@ -625,53 +628,6 @@
       }
       #focus #projects h4:not(:first-of-type), #focus #projects .terms {
         border-top: 1px solid var(--faint); margin-top: .88rem; padding-top: .72rem;
-      }
-      // 手机按学段连续阅读。仅移动原节点；桌面和打印时放回原位。
-      const directions = document.querySelector('#focus > div');
-      const projects = document.getElementById('projects');
-      const title = document.querySelector('#focus > h2');
-      const titleParts = Array.from(title.childNodes);
-      const stages = Array.from(projects.querySelectorAll(':scope > div > .stage'));
-      const topics = Array.from(directions.children);
-      const paired = stages.map(function (stage) {
-        const heading = stage.querySelector('h3');
-        const topic = topics.find(function (p) {
-          return p.textContent.trim().startsWith(heading.textContent.trim());
-        });
-        const subject = document.createElement('h4');
-        const funding = document.createElement('h4');
-        subject.textContent = '研究方向';
-        funding.textContent = '科研课题';
-        return { heading, topic, subject, funding };
-      });
-      if (paired.length === topics.length && paired.every(function (pair) { return pair.topic; })) {
-        const originalPosition = document.createComment('科研课题 · 桌面位置');
-        projects.before(originalPosition);
-        let grouped = false;
-        function groupByDegree(on) {
-          if (grouped === on) return;
-          grouped = on;
-          if (on) {
-            title.textContent = '科研经历';
-            directions.append(projects);
-            paired.forEach(function (pair) {
-              pair.heading.after(pair.subject, pair.topic, pair.funding);
-            });
-          } else {
-            originalPosition.after(projects);
-            title.replaceChildren(...titleParts);
-            paired.forEach(function (pair) {
-              pair.subject.remove();
-              pair.funding.remove();
-            });
-            directions.append(...topics);
-          }
-        }
-        function refreshDegrees() { groupByDegree(stackedResearch.matches); }
-        stackedResearch.addEventListener('change', refreshDegrees);
-        window.addEventListener('beforeprint', function () { groupByDegree(false); });
-        window.addEventListener('afterprint', refreshDegrees);
-        refreshDegrees();
       }
     }
     @media screen and (min-width: 390px) and (max-width: 760px) {
@@ -1087,36 +1043,42 @@
       <p>母亲：巩义市紫荆实验学校教师</p>
     </section>
     <section class="row" id="focus">
-      <h2><span class="screen-only">研究</span>方向</h2>
+      <h2 class="research-title">科研经历</h2>
+      <h2 class="direction-title"><span class="screen-only">研究</span>方向</h2>
       <div>
-        <p><strong class="focus-level">博士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点为</span><span class="term-name">薄壁动力学机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">，以及针对其机理设计</span><span class="term-name">薄壁动力学工装</span><span class="inline-mark">（</span><span class="term-en" lang="en">Design of Thin-Walled Dynamics Tooling</span><span class="inline-mark">）。</span></span><span class="focus-description"><span class="sentence">许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。</span><span class="sentence">研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</span></span></p>
-        <p><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester</span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
+        <section class="row segmented" id="projects">
+          <h2><span>科研</span><span>课题</span></h2>
+          <div>
+            <section class="stage">
+              <h3>博士阶段</h3>
+              <h4>研究方向</h4>
+              <p class="research-topic"><strong class="focus-level">博士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点为</span><span class="term-name">薄壁动力学机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Dynamics of Thin-Walled Structures</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">，以及针对其机理设计</span><span class="term-name">薄壁动力学工装</span><span class="inline-mark">（</span><span class="term-en" lang="en">Design of Thin-Walled Dynamics Tooling</span><span class="inline-mark">）。</span></span><span class="focus-description"><span class="sentence">许多航空航天零部件的壁厚远小于其长度和宽度，切削时容易发生振动和变形，影响加工精度。</span><span class="sentence">研究内容包括不同装夹方式下的零件振动规律及减振夹具等工艺装备的设计与研发。</span></span></p>
+              <h4>科研课题</h4>
+              <ul>
+                <li class="grant"><span class="grant-info"><span class="term-name">国家高质量专项</span><span class="inline-mark">（</span><span class="term-en" lang="en">National High-Quality Special Project</span><span class="inline-mark">）</span></span> <span class="project-id"><span class="inline-mark">· </span><span class="grant-code">KZ31135101、KH54957801</span></span></li>
+                <li class="grant"><span class="grant-info"><span class="term-name">2023 年国家自然科学基金专项经费</span><span class="inline-mark">（</span><span class="term-en" lang="en">2023 Special Funding of the <span class="foundation-name">National Natural Science Foundation of China</span></span><span class="inline-mark">）</span></span> <span class="project-id"><span class="inline-mark">· </span><span class="grant-code">KZ37122401</span></span></li>
+                <li class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name">夹具设计</span><span class="inline-mark">（</span><span class="term-en" lang="en">Fixture Design</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">被动振动控制</span><span class="inline-mark">（</span><span class="term-en" lang="en">Passive Vibration Control</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">颗粒阻尼</span><span class="inline-mark">（</span><span class="term-en" lang="en">Particle Damping</span><span class="inline-mark">）。</span></span></li>
+              </ul>
+            </section>
+            <section class="stage">
+              <h3>硕士阶段</h3>
+              <h4>研究方向</h4>
+              <p class="research-topic"><strong class="focus-level">硕士阶段</strong><span class="focus-subject"><span class="inline-mark">的研究重点是</span><span class="term-name">抗磁悬浮机理</span><span class="inline-mark">（</span><span class="term-en" lang="en">Diamagnetic Levitation</span><span class="inline-mark">）</span></span><span class="focus-subject"><span class="inline-mark">及其在</span><span class="term-name">抗磁悬浮气流能量收集器</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvester</span><span class="inline-mark">）中的应用。</span></span><span class="focus-description"><span class="sentence">该装置利用石墨的抗磁性和永磁体产生的磁场，使转子在常温下稳定悬浮，无需持续供电。</span><span class="sentence">气流带动转子旋转，线圈通过电磁感应发电。</span></span></p>
+              <h4>科研课题</h4>
+              <div class="grant-overview">
+                <p class="grant grant-master"><span class="term-name">国家自然科学基金委员会 (NSFC)<span class="partner"> 与河南省联合基金项目</span></span><span class="project-id"><span class="inline-mark">（</span><span class="grant-code">U1904169</span><span class="inline-mark">）</span></span><br><span class="grant-description">“采用抗磁悬浮转子的气流能量采集器机理与能源器件研究”</span></p>
+                <p class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name"><span class="push-pull">推挽式</span>抗磁悬浮结构</span><span class="inline-mark">（</span><span class="term-en" lang="en">Push–Pull Diamagnetic Levitation Structure</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">磁弹簧刚度</span><span class="inline-mark">（</span><span class="term-en" lang="en">Magnetic Spring Stiffness</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">气流能量收集</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvesting</span><span class="inline-mark">）。</span></span></p>
+              </div>
+            </section>
+          </div>
+        </section>
       </div>
     </section>
     </div>
     <nav class="jump" aria-label="简历目录">
       <a href="#projects">科研课题</a><a href="#honours">荣誉奖项</a><a href="#contests">竞赛获奖</a><a href="#patents">专利成果</a><a href="#meetings">学术会议</a><a href="#works">设计作品</a><a href="#papers">学术论文</a><a href="#review">期刊审稿</a>
     </nav>
-    <section class="row segmented" id="projects">
-      <h2><span>科研</span><span>课题</span></h2>
-      <div>
-        <section class="stage">
-          <h3>博士阶段</h3>
-          <ul>
-            <li class="grant"><span class="grant-info"><span class="term-name">国家高质量专项</span><span class="inline-mark">（</span><span class="term-en" lang="en">National High-Quality Special Project</span><span class="inline-mark">）</span></span> <span class="project-id"><span class="inline-mark">· </span><span class="grant-code">KZ31135101、KH54957801</span></span></li>
-            <li class="grant"><span class="grant-info"><span class="term-name">2023 年国家自然科学基金专项经费</span><span class="inline-mark">（</span><span class="term-en" lang="en">2023 Special Funding of the <span class="foundation-name">National Natural Science Foundation of China</span></span><span class="inline-mark">）</span></span> <span class="project-id"><span class="inline-mark">· </span><span class="grant-code">KZ37122401</span></span></li>
-            <li class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name">夹具设计</span><span class="inline-mark">（</span><span class="term-en" lang="en">Fixture Design</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">被动振动控制</span><span class="inline-mark">（</span><span class="term-en" lang="en">Passive Vibration Control</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">颗粒阻尼</span><span class="inline-mark">（</span><span class="term-en" lang="en">Particle Damping</span><span class="inline-mark">）。</span></span></li>
-          </ul>
-        </section>
-        <section class="stage">
-          <h3>硕士阶段</h3>
-          <div class="grant-overview">
-            <p class="grant grant-master"><span class="term-name">国家自然科学基金委员会 (NSFC)<span class="partner"> 与河南省联合基金项目</span></span><span class="project-id"><span class="inline-mark">（</span><span class="grant-code">U1904169</span><span class="inline-mark">）</span></span><br><span class="grant-description">“采用抗磁悬浮转子的气流能量采集器机理与能源器件研究”</span></p>
-            <p class="terms"><span class="keyword-label">研究关键词<span class="inline-mark">：</span></span><span class="keyword-pair"><span class="term-name"><span class="push-pull">推挽式</span>抗磁悬浮结构</span><span class="inline-mark">（</span><span class="term-en" lang="en">Push–Pull Diamagnetic Levitation Structure</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">磁弹簧刚度</span><span class="inline-mark">（</span><span class="term-en" lang="en">Magnetic Spring Stiffness</span><span class="inline-mark">）、</span></span><span class="keyword-pair"><span class="term-name">气流能量收集</span><span class="inline-mark">（</span><span class="term-en" lang="en">Airflow Energy Harvesting</span><span class="inline-mark">）。</span></span></p>
-          </div>
-        </section>
-      </div>
-    </section>
+    <template id="project-slot"></template>
     <section class="row segmented" id="certificates">
       <h2><span class="screen-only">技能</span>证书</h2>
       <div>
@@ -1401,6 +1363,30 @@
         stackedResearch.addEventListener('change', alignResearch);
         if (!stackedResearch.matches) alignResearch();
       });
+      // 两个学段在原始 HTML 中已各自完整。仅在宽屏与打印时拆出“研究方向”栏。
+      const focus = document.getElementById('focus');
+      const body = focus.querySelector('div');
+      const projects = document.getElementById('projects');
+      const slot = document.getElementById('project-slot');
+      const topics = Array.from(projects.querySelectorAll('.research-topic'), function (topic) {
+        return { topic, label: topic.previousElementSibling };
+      });
+      function setColumns(split) {
+        if (split === focus.classList.contains('split-research')) return;
+        focus.classList.toggle('split-research', split);
+        if (split) {
+          slot.after(projects);
+          topics.forEach(function (item) { body.append(item.topic); });
+        } else {
+          topics.forEach(function (item) { item.label.after(item.topic); });
+          body.append(projects);
+        }
+      }
+      function syncColumns() { setColumns(!stackedResearch.matches); }
+      stackedResearch.addEventListener('change', syncColumns);
+      window.addEventListener('beforeprint', function () { setColumns(true); });
+      window.addEventListener('afterprint', syncColumns);
+      syncColumns();
     }
     document.querySelectorAll('.bibliography li').forEach(function (entry) {
       const list = entry.querySelector('.authors');
