@@ -347,13 +347,13 @@
       }
       #focus p:first-child .focus-level, #projects .stage:first-child h3 { color: var(--jade, var(--soft)); }
       #focus p + p, #projects .stage + .stage { margin-top: 1.25em; }
-      #focus .focus-subject, #focus .term-name, #projects .grant .term-name,
+      #focus .focus-subject, #focus .focus-subject .term-name, #projects .grant .term-name,
       #projects .grant-info, #projects .grant-description, #focus .focus-description { display: block; }
       #focus .focus-subject + .focus-subject { margin-top: .52em; }
-      #focus .term-name, #projects .grant .term-name {
+      #focus .focus-subject .term-name, #projects .grant .term-name {
         line-height: 1.52; font-weight: 600; color: var(--ink); text-wrap: balance;
       }
-      #focus .term-en, #projects .grant .term-en {
+      #focus .focus-subject .term-en, #projects .grant .term-en {
         display: block; color: var(--soft); font-size: .94em; line-height: 1.42;
         overflow-wrap: normal; word-break: normal; hyphens: none; text-wrap: balance;
       }
@@ -379,6 +379,69 @@
       }
       #projects .keyword-pair + .keyword-pair { margin-top: .25em; }
       #projects .keyword-pair .term-en { font-size: .94em; overflow-wrap: normal; }
+      #focus #projects { display: block; margin: 0; padding: 0; border: 0; }
+      #focus #projects > h2, #focus #projects .focus-level { display: none; }
+      #focus #projects .stage { display: block; min-width: 0; }
+      #focus #projects .stage + .stage { margin-top: 1.6em; }
+      #focus #projects h3 {
+        display: flex; align-items: center; gap: .7em;
+        font-size: 1.12em; line-height: 1.5; margin: 0 0 .45em;
+      }
+      #focus #projects h3::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+      #focus #projects h4, #focus #projects .keyword-label {
+        color: var(--soft); font: 600 .95em/1.55 var(--text);
+        margin: 0 0 .34em; padding: 0; letter-spacing: .04em;
+      }
+      #focus #projects h4:not(:first-of-type), #focus #projects .terms {
+        border-top: 1px solid var(--faint); margin-top: .88rem; padding-top: .72rem;
+      }
+      // 手机按学段连续阅读。仅移动原节点；桌面和打印时放回原位。
+      const directions = document.querySelector('#focus > div');
+      const projects = document.getElementById('projects');
+      const title = document.querySelector('#focus > h2');
+      const titleParts = Array.from(title.childNodes);
+      const stages = Array.from(projects.querySelectorAll(':scope > div > .stage'));
+      const topics = Array.from(directions.children);
+      const paired = stages.map(function (stage) {
+        const heading = stage.querySelector('h3');
+        const topic = topics.find(function (p) {
+          return p.textContent.trim().startsWith(heading.textContent.trim());
+        });
+        const subject = document.createElement('h4');
+        const funding = document.createElement('h4');
+        subject.textContent = '研究方向';
+        funding.textContent = '科研课题';
+        return { heading, topic, subject, funding };
+      });
+      if (paired.length === topics.length && paired.every(function (pair) { return pair.topic; })) {
+        const originalPosition = document.createComment('科研课题 · 桌面位置');
+        projects.before(originalPosition);
+        let grouped = false;
+        function groupByDegree(on) {
+          if (grouped === on) return;
+          grouped = on;
+          if (on) {
+            title.textContent = '科研经历';
+            directions.append(projects);
+            paired.forEach(function (pair) {
+              pair.heading.after(pair.subject, pair.topic, pair.funding);
+            });
+          } else {
+            originalPosition.after(projects);
+            title.replaceChildren(...titleParts);
+            paired.forEach(function (pair) {
+              pair.subject.remove();
+              pair.funding.remove();
+            });
+            directions.append(...topics);
+          }
+        }
+        function refreshDegrees() { groupByDegree(stackedResearch.matches); }
+        stackedResearch.addEventListener('change', refreshDegrees);
+        window.addEventListener('beforeprint', function () { groupByDegree(false); });
+        window.addEventListener('afterprint', refreshDegrees);
+        refreshDegrees();
+      }
     }
     @media screen and (min-width: 390px) and (max-width: 760px) {
       #focus .focus-description .sentence { display: block; }
