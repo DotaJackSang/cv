@@ -649,9 +649,8 @@
       #focus #projects h3 {
         width: fit-content; font-size: 1.12em; line-height: 1.5; margin: 0 0 .45em;
       }
-      #focus #projects h3::after {
-        content: ""; display: block; width: 100%; height: 2px; margin-top: .2em; background: var(--ribbon);
-      }
+      /* 研究方向已作本栏标题，无需在两个学段下重复。 */
+      #focus #projects .stage > h4:first-of-type { display: none; }
       #focus #projects h4, #focus #projects .keyword-label {
         color: var(--soft); font: 600 .95em/1.55 var(--text);
         margin: 0 0 .34em; padding: 0; letter-spacing: .04em;
@@ -683,15 +682,16 @@
         scroll-padding-block: var(--inset-top) calc(var(--tab-size) + var(--inset-bottom) + 12px);
       }
       .resume { padding-bottom: calc(var(--tab-size) + var(--inset-bottom) + 28px); }
-      /* 手机标题按文字自身宽度画线，作品说明不计入线长。 */
+      /* 手机简介与学段标题不加装饰线；其余栏目仍按标题文字宽度画线。 */
       #works > h2 { align-items: baseline; flex-wrap: wrap; row-gap: .4em; }
+      .study-title::after, .family > h2::after, #focus > h2::after,
       #works > h2::after, .collection h3::after { content: none; }
       #works > h2 > span { white-space: nowrap; }
       .study-title, .family > h2, #focus > h2, .row:not(#focus) > h2,
       #works > h2 > span, .paper-heading > h2 {
         display: block; width: fit-content;
       }
-      .study-title::after, .family > h2::after, #focus > h2::after, .row:not(#focus) > h2::after,
+      .row:not(#focus) > h2::after,
       #works > h2 > span::after, .paper-heading > h2::after {
         content: ""; display: block; width: 100%; height: 3px; margin: .3em 0 0; background: var(--ribbon);
       }
@@ -1132,7 +1132,7 @@
       <p>母亲：巩义市紫荆实验学校教师</p>
     </section>
     <section class="row" id="focus">
-      <h2 class="research-title">科研经历</h2>
+      <h2 class="research-title">研究方向</h2>
       <h2 class="direction-title"><span class="screen-only">研究</span>方向</h2>
       <div>
         <section class="row segmented" id="projects">
